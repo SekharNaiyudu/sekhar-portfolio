@@ -1,0 +1,1 @@
+@media(prefers-reduced-motion:no-preference){body > footer.footer-enter > *{animation:chapterFooter .7s cubic-bezier(.16,1,.3,1) both;}@keyframes chapterFooter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}}

@@ -4,12 +4,9 @@
 <head>
 
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=1200, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Jakka Sekhar Babu | Cybersecurity Analyst</title>
-
-    <meta name="google-site-verification" 
-          content="_XL75JJEWBg-vp8gcLiCaFbSGWpX0Rpyn8jxxY_FUH8" />
 
     <meta name="description"
           content="Jakka Sekhar Babu - Cybersecurity Analyst with practical experience in penetration testing, red teaming, vulnerability assessment and defensive security.">
@@ -35,6 +32,43 @@
     <link rel="stylesheet"
           href="{{ url_for('static', filename='css/style.css') }}?v=20260926-final">
 
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/cinematic-home.css') }}?v=6">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/identity-film.css') }}?v=6">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/technical-arsenal.css') }}?v=3">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/career-chapter.css') }}?v=2">
+
+    <!-- Critical scroll gate: reserve the original layout before any chapter is revealed. -->
+    <style>
+      @media (prefers-reduced-motion: no-preference) {
+        html.scroll-gate main > section:not(#home):not(.chapter-visible) > *,
+        html.scroll-gate body > footer:not(.chapter-visible) > * {
+          opacity: 0 !important; visibility: hidden !important; pointer-events: none !important;
+          transition: none !important;
+        }
+        html.scroll-gate .scroll-item:not(.animate-in) {
+          opacity: 0 !important; visibility: hidden !important; pointer-events: none !important;
+          transition: none !important;
+        }
+      }
+    </style>
+    <script>
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('scroll-gate');
+        // Fail open if the controller cannot initialize.
+        window.setTimeout(function () {
+          if (!window.chapterRevealReady) {
+            document.documentElement.classList.remove('scroll-gate');
+            document.querySelectorAll('.scroll-item').forEach(function (el) { el.classList.remove('scroll-item'); el.classList.add('animate-in'); });
+          }
+        }, 8000);
+      }
+    </script>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/chapter-scroll.css') }}?v=1">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/featured-film.css') }}?v=1">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/workshop-film.css') }}?v=1">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/connection-film.css') }}?v=2">
 </head>
 
 
@@ -57,82 +91,7 @@
      NAVIGATION
 ========================================================= -->
 
-<header class="navbar">
 
-    <div class="container nav-container">
-
-        <a href="#home" class="logo">
-
-            JS<span>B</span>
-
-            <i></i>
-
-        </a>
-
-
-        <nav class="nav-menu" id="navMenu">
-
-            <a href="#home" class="active">
-                Home
-            </a>
-
-            <a href="#about">
-                About
-            </a>
-
-            <a href="#skills">
-                Skills
-            </a>
-
-            <a href="#experience">
-                Experience
-            </a>
-
-            <a href="#projects">
-                Projects
-            </a>
-
-            <a href="#certificates">
-                Certificates
-            </a>
-
-            <a href="#education">
-                Education
-            </a>
-
-            <a href="#contact">
-                Contact
-            </a>
-
-        </nav>
-
-
-        <a href="{{ url_for('static', filename='assets/resume.pdf') }}"
-           class="resume-btn"
-           download>
-
-            <span>
-                Download Resume
-            </span>
-
-            <b>
-                ↓
-            </b>
-
-        </a>
-
-
-        <button class="menu-toggle"
-                id="menuToggle"
-                aria-label="Open Menu">
-
-            ☰
-
-        </button>
-
-    </div>
-
-</header>
 
 
 
@@ -148,347 +107,68 @@
      HERO
 ========================================================= -->
 
-<section id="home" class="hero">
-
-    <div class="hero-grid"></div>
-
-    <div class="hero-glow hero-glow-one"></div>
-
-    <div class="hero-glow hero-glow-two"></div>
-
-
-    <div class="container hero-container">
-
-
-        <!-- HERO CONTENT -->
-
-        <div class="hero-content">
-
-
-            <div class="hero-terminal">
-
-                <span class="terminal-dot"></span>
-
-                <span>
-                    root@jsb:~$ ./initialize_profile
-                </span>
-
-            </div>
-
-
-            <p class="hero-intro">
-                Hi, I'm
-            </p>
-
-
-            <h1 class="hero-name">
-
-                <span class="name-line name-first">JAKKA</span>
-
-                <span class="name-line name-second">
-                    <span class="name-red">SEKHAR</span>
-                    <span class="name-white">BABU</span>
-                </span>
-
-            </h1>
-
-
-            <div class="hero-role">
-
-                <span class="role-prefix">
-                    >
-                </span>
-
-                <span id="typingText">
-                    Cybersecurity Analyst
-                </span>
-
-                <span class="typing-cursor">
-                    _
-                </span>
-
-            </div>
-
-
-            <p class="hero-description">
-
-                Passionate Cybersecurity Analyst with practical experience in identifying
-                security vulnerabilities and understanding how real-world attacks work.
-                Experienced in penetration testing, vulnerability assessment, red teaming,
-                web security and defensive security, with hands-on exposure to tools such
-                as Nmap, Burp Suite, Metasploit and Wireshark.
-
-            </p>
-
-
-            <div class="hero-buttons">
-
-                <a href="#projects"
-                   class="btn primary-btn">
-
-                    <span>
-                        Explore Projects
-                    </span>
-
-                    <b>
-                        →
-                    </b>
-
-                </a>
-
-
-                <a href="#contact"
-                   class="btn secondary-btn">
-
-                    Contact Me
-
-                </a>
-
-            </div>
-
-
-            <div class="social-links">
-
-
-                <a href="https://www.linkedin.com/in/jakka-sekharbabu/"
-                   target="_blank"
-                   rel="noopener noreferrer">
-
-                    <span>
-                        IN
-                    </span>
-
-                    LinkedIn
-
-                </a>
-
-
-                <a href="https://github.com/SekharNaiyudu"
-                   target="_blank"
-                   rel="noopener noreferrer">
-
-                    <span>
-                        GH
-                    </span>
-
-                    GitHub
-
-                </a>
-
-
-                <a href="mailto:sekharnaiyudu@gmail.com">
-
-                    <span>
-                        @
-                    </span>
-
-                    Email
-
-                </a>
-
-
-            </div>
-
+<section id="home" class="cinematic-home" aria-labelledby="cin-name">
+    <div class="cin-stage" id="cinStage">
+        <div class="cin-grain" aria-hidden="true"></div>
+        <div class="cin-top cin-reveal" style="--delay:4.0s">
+            <div><strong>CYBERSECURITY ANALYST</strong><span>DEVELOPER / MENTOR</span></div>
+            <div class="cin-index">PERSONAL PORTFOLIO <span> / </span> 2026 <b>✦</b></div>
         </div>
-
-
-
-        <!-- =================================================
-             CYBER 3D VISUAL
-        ================================================== -->
-
-        <div class="hero-visual">
-
-
-            <div class="visual-ring ring-one"></div>
-
-            <div class="visual-ring ring-two"></div>
-
-            <div class="visual-ring ring-three"></div>
-
-
-            <div class="orbit-dot orbit-dot-one"></div>
-
-            <div class="orbit-dot orbit-dot-two"></div>
-
-            <div class="orbit-dot orbit-dot-three"></div>
-
-
-            <div class="cyber-core">
-
-                <div class="core-inner">
-
-
-                    <div class="core-symbol">
-                        JSB
-                    </div>
-
-
-                    <div class="core-status">
-                        SYSTEM SECURE
-                    </div>
-
-
-                </div>
-
+        <div class="cin-word" aria-hidden="true"><svg viewBox="0 0 1200 350" preserveAspectRatio="none" aria-hidden="true">
+<defs>
+  <!-- The letter colour is independent of the reveal: bright red at the top, black at the base. -->
+  <linearGradient id="cinInkV5" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="14" y2="333">
+    <stop offset="0" stop-color="#e44224"/><stop offset=".24" stop-color="#bf2d18"/><stop offset=".53" stop-color="#831e10"/><stop offset=".78" stop-color="#42100b"/><stop offset="1" stop-color="#100909"/>
+  </linearGradient>
+  <!-- A wide soft-edged luminance mask uncovers artwork behind the moving light. -->
+  <linearGradient id="cinRevealEdgeV5" gradientUnits="userSpaceOnUse" x1="-84" x2="20" y1="0" y2="0">
+    <stop offset="0" stop-color="white"/><stop offset=".48" stop-color="#efefef"/><stop offset=".78" stop-color="#767676"/><stop offset="1" stop-color="black"/>
+  </linearGradient>
+  <mask id="cinRevealMaskV5" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse" x="-50" y="-30" width="1300" height="410" style="mask-type:luminance">
+    <g class="cin-v5-travel"><rect x="-1500" y="-30" width="1520" height="410" fill="url(#cinRevealEdgeV5)"/></g>
+  </mask>
+  <!-- The same moving position limits the shine to a soft band around the leading edge. -->
+  <linearGradient id="cinShineBandV5" gradientUnits="userSpaceOnUse" x1="-110" x2="70" y1="0" y2="0">
+    <stop offset="0" stop-color="black"/><stop offset=".28" stop-color="#303030"/><stop offset=".54" stop-color="white"/><stop offset=".68" stop-color="#ababab"/><stop offset="1" stop-color="black"/>
+  </linearGradient>
+  <mask id="cinShineMaskV5" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse" x="-50" y="-30" width="1300" height="410" style="mask-type:luminance">
+    <g class="cin-v5-travel"><rect x="-110" y="-30" width="180" height="410" fill="url(#cinShineBandV5)"/></g>
+  </mask>
+  <filter id="cinGlowWideV5" filterUnits="userSpaceOnUse" x="-40" y="-40" width="1280" height="430" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="7"/></filter>
+  <filter id="cinGlowTightV5" filterUnits="userSpaceOnUse" x="-40" y="-40" width="1280" height="430" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="2.2"/></filter>
+  <g id="cinLetterArtwork"><path d="M73.53282310050943 14.0Q106.76510780076777 14.0 123.69183225089934 40.35994397759103Q140.6185567010309 66.71988795518206 140.6185567010309 115.4187675070028Q140.6185567010309 147.14005602240894 133.16458630097299 172.6064425770308Q125.71061590091504 198.07282913165267 110.18151090079434 212.59313725490196Q94.65240590067361 227.11344537815125 70.7375842004877 227.11344537815125H61.10953910041286V333.0H8.0V14.0ZM68.5635095004708 78.33613445378151H61.10953910041286V162.77731092436974H65.14710640044424Q75.08573360052151 162.77731092436974 81.2973756005698 152.0546218487395Q87.50901760061808 141.33193277310923 87.50901760061808 115.8655462184874Q87.50901760061808 78.33613445378151 68.5635095004708 78.33613445378151Z"/><path d="M291.25585754451737 173.28299319727893Q291.25585754451737 251.40544217687076 273.8237065926279 292.2027210884354Q256.3915556407385 333.0 223.06538470330275 333.0Q190.25192408798145 333.0 172.4352403945062 291.98571428571427Q154.61855670103094 250.9714285714286 154.61855670103094 172.84897959183675Q154.61855670103094 95.16054421768709 172.178885233449 54.580272108843545Q189.73921376586705 14.0 223.06538470330275 14.0Q256.64791080179566 14.0 273.9518841731565 54.36326530612246Q291.25585754451737 94.72653061224491 291.25585754451737 173.28299319727893ZM200.24977536921216 173.28299319727893Q200.24977536921216 268.33197278911564 223.06538470330275 268.33197278911564Q234.60136695087667 268.33197278911564 240.1130029136064 245.1122448979592Q245.62463887633618 221.89251700680273 245.62463887633618 173.28299319727893Q245.62463887633618 124.23945578231294 239.98482533307782 100.80272108843539Q234.34501178981947 77.36598639455784 223.06538470330275 77.36598639455784Q200.24977536921216 77.36598639455784 200.24977536921216 173.28299319727893Z"/><path d="M357.31686120814527 14.0Q423.6261395586607 14.0 423.6261395586607 108.2703081232493Q423.6261395586607 163.67086834733894 398.14364829172706 194.05182072829132L437.87441424554834 333.0H386.36142114680075L357.0428559257051 213.26330532212884H352.11076084178245V333.0H305.25585754451737V14.0ZM356.76885064326495 77.44257703081232H352.11076084178245V154.28851540616245H356.22084007838464Q375.67521513163507 154.28851540616245 375.67521513163507 112.29131652661064Q375.67521513163507 77.44257703081232 356.76885064326495 77.44257703081232Z"/><path d="M539.4984193037762 333.0H488.83147760344036V79.67647058823528H451.87441424554834V14.0H576.4554826616683V79.67647058823528H539.4984193037762Z"/><path d="M649.2565269781765 333.0H590.4554826616683V14.0H705.9943767572634V78.33613445378151H649.2565269781765V146.69327731092437H701.5241219261839V211.02941176470586H649.2565269781765Z"/><path d="M856.6316776007498 173.28299319727893Q856.6316776007498 251.40544217687076 839.1995266488603 292.2027210884354Q821.7673756969709 333.0 788.4412047595353 333.0Q755.6277441442139 333.0 737.8110604507386 291.98571428571427Q719.9943767572634 250.9714285714286 719.9943767572634 172.84897959183675Q719.9943767572634 95.16054421768709 737.5547052896814 54.580272108843545Q755.1150338220995 14.0 788.4412047595353 14.0Q822.0237308580281 14.0 839.3277042293889 54.36326530612246Q856.6316776007498 94.72653061224491 856.6316776007498 173.28299319727893ZM765.6255954254445 173.28299319727893Q765.6255954254445 268.33197278911564 788.4412047595353 268.33197278911564Q799.9771870071091 268.33197278911564 805.4888229698388 245.1122448979592Q811.0004589325686 221.89251700680273 811.0004589325686 173.28299319727893Q811.0004589325686 124.23945578231294 805.3606453893102 100.80272108843539Q799.7208318460519 77.36598639455784 788.4412047595353 77.36598639455784Q765.6255954254445 77.36598639455784 765.6255954254445 173.28299319727893Z"/><path d="M870.6316776007498 333.0V14.0H922.1720712277413V267.77030812324927H976.1237113402062V333.0Z"/><path d="M1041.3626991565136 333.0H990.1237113402062V292.343137254902L1001.1886090414022 276.70588235294116V70.29411764705878L990.1237113402062 54.65686274509801V14.0H1041.3626991565136V54.65686274509801L1030.2978014553178 70.29411764705878V276.70588235294116L1041.3626991565136 292.343137254902Z"/><path d="M1192.0 173.28299319727893Q1192.0 251.40544217687076 1174.5678490481105 292.2027210884354Q1157.1356980962212 333.0 1123.8095271587854 333.0Q1090.9960665434642 333.0 1073.179382849989 291.98571428571427Q1055.3626991565136 250.9714285714286 1055.3626991565136 172.84897959183675Q1055.3626991565136 95.16054421768709 1072.9230276889316 54.580272108843545Q1090.4833562213498 14.0 1123.8095271587854 14.0Q1157.3920532572783 14.0 1174.6960266286392 54.36326530612246Q1192.0 94.72653061224491 1192.0 173.28299319727893ZM1100.9939178246948 173.28299319727893Q1100.9939178246948 268.33197278911564 1123.8095271587854 268.33197278911564Q1135.3455094063593 268.33197278911564 1140.857145369089 245.1122448979592Q1146.3687813318188 221.89251700680273 1146.3687813318188 173.28299319727893Q1146.3687813318188 124.23945578231294 1140.7289677885606 100.80272108843539Q1135.089154245302 77.36598639455784 1123.8095271587854 77.36598639455784Q1100.9939178246948 77.36598639455784 1100.9939178246948 173.28299319727893Z"/></g>
+</defs>
+<g mask="url(#cinRevealMaskV5)"><use href="#cinLetterArtwork" fill="url(#cinInkV5)"/></g>
+<g class="cin-v5-light" mask="url(#cinShineMaskV5)">
+  <use href="#cinLetterArtwork" fill="none" stroke="#ff4824" stroke-width="13" filter="url(#cinGlowWideV5)" opacity=".95"/>
+  <use href="#cinLetterArtwork" fill="none" stroke="#ff743e" stroke-width="5" filter="url(#cinGlowTightV5)"/>
+  <use href="#cinLetterArtwork" fill="#ff713c" opacity=".18"/>
+  <use href="#cinLetterArtwork" fill="none" stroke="#ff9c75" stroke-width="2.5"/>
+  <use href="#cinLetterArtwork" fill="none" stroke="#fff0dc" stroke-width="1.15" opacity=".95"/>
+</g>
+</svg></div>
+        <div class="cin-portrait"><div class="cin-portrait-inner"><img src="{{ url_for('static', filename='images/hero-portrait.webp') }}" width="932" height="1190" alt="Professional portrait of Jakka Sekhar Babu" fetchpriority="high"></div></div>
+        <div class="cin-intro">
+            <p class="cin-hello cin-reveal" style="--delay:3.0s">Hello, I'm</p>
+            <h1 id="cin-name" aria-label="Jakka Sekhar Babu"><svg class="cin-name-art" viewBox="0 0 500.55 148" aria-hidden="true"><path class="cin-name-glyph" style="--letter:0" d="M6.795948827292111 69.0Q3.6152452025586355 69.0 1.0 68.30703624733475V58.32835820895522Q1.8481876332622598 58.60554371002132 2.767057569296375 58.8134328358209Q3.6859275053304903 59.02132196162047 4.7461620469083154 59.02132196162047Q7.432089552238806 59.02132196162047 8.456982942430704 57.150319829424305Q9.481876332622601 55.279317697228144 9.481876332622601 50.220682302771856V4.0H21.4271855010661V49.66631130063966Q21.4271855010661 57.150319829424305 19.73081023454158 61.34275053304904Q18.03443496801706 65.53518123667378 14.7477078891258 67.2675906183369Q11.460980810234542 69.0 6.795948827292111 69.0Z"/><path class="cin-name-glyph" style="--letter:1" d="M62.19861407249468 69.0 59.97004264392325 56.345938375350144H46.13432835820896L43.90575692963753 69.0H26.7271855010661L42.42004264392324 4.0H63.31289978678039L79.19147121535181 69.0ZM55.04861407249467 28.488795518207283Q54.39861407249467 24.84733893557423 53.93432835820896 21.478991596638657Q53.47004264392324 18.110644257703086 53.09861407249467 15.379551820728295Q52.820042643923244 17.92857142857143 52.26289978678039 21.296918767507005Q51.70575692963753 24.66526610644258 51.055756929637525 28.306722689075634L48.45575692963753 43.0546218487395H57.555756929637525Z"/><path class="cin-name-glyph" style="--letter:2" d="M130.45575692963752 69.0H112.99861407249466L103.89861407249467 44.78431372549019L100.37004264392323 47.24229691876751V69.0H84.49147121535181V4.0H100.37004264392323V32.221288515406165Q100.83432835820895 30.30952380952381 101.62361407249466 28.261204481792717Q102.41289978678037 26.212885154061624 103.62004264392323 23.936974789915972L113.74147121535181 4.0H130.82718550106608L115.41289978678037 33.13165266106443Z"/><path class="cin-name-glyph" style="--letter:3" d="M182.09147121535182 69.0H164.63432835820896L155.53432835820897 44.78431372549019L152.00575692963753 47.24229691876751V69.0H136.1271855010661V4.0H152.00575692963753V32.221288515406165Q152.47004264392325 30.30952380952381 153.25932835820896 28.261204481792717Q154.04861407249467 26.212885154061624 155.25575692963753 23.936974789915972L165.3771855010661 4.0H182.46289978678038L167.04861407249467 33.13165266106443Z"/><path class="cin-name-glyph" style="--letter:4" d="M223.23432835820898 69.0 221.00575692963753 56.345938375350144H207.17004264392324L204.94147121535184 69.0H187.7628997867804L203.45575692963754 4.0H224.34861407249468L240.22718550106612 69.0ZM216.08432835820898 28.488795518207283Q215.43432835820897 24.84733893557423 214.97004264392325 21.478991596638657Q214.50575692963753 18.110644257703086 214.13432835820896 15.379551820728295Q213.85575692963755 17.92857142857143 213.29861407249467 21.296918767507005Q212.74147121535182 24.66526610644258 212.09147121535182 28.306722689075634L209.49147121535182 43.0546218487395H218.59147121535182Z"/><path class="cin-name-glyph" style="--letter:5" d="M36.498501362397825 123.89782016348772Q36.498501362397825 129.7425068119891 34.059673024523164 134.30313351498637Q31.62084468664851 138.86376021798364 27.194822888283387 141.43188010899183Q22.768801089918263 144.0 16.716893732970032 144.0Q12.561852861035424 144.0 8.813283378746595 143.11444141689373Q5.064713896457766 142.22888283378745 1.0 140.0149863760218V124.783378746594Q4.70340599455041 127.26294277929155 8.632629427792917 128.67983651226157Q12.561852861035424 130.0967302452316 15.723297002724797 130.0967302452316Q18.34277929155314 130.0967302452316 19.60735694822889 128.7683923705722Q20.871934604904638 127.4400544959128 20.871934604904638 125.40326975476839Q20.871934604904638 123.98637602179835 20.420299727520444 122.7908719346049Q19.968664850136246 121.59536784741144 18.387942779291556 120.1341961852861Q16.80722070844687 118.67302452316076 13.374795640326978 116.54768392370572Q9.761716621253408 114.1566757493188 7.05190735694823 111.72138964577655Q4.342098092643052 109.28610354223432 2.851702997275205 105.9209809264305Q1.3613079019073573 102.55585831062669 1.3613079019073573 97.50817438692097Q1.3613079019073573 89.09536784741144 6.284128065395096 84.0476839237057Q11.206948228882835 78.99999999999999 20.60095367847412 78.99999999999999Q28.369073569482296 78.99999999999999 36.588828337874666 83.51634877384195L32.5241144414169 96.71117166212534Q25.930245231607636 92.6376021798365 21.233242506811994 92.6376021798365Q18.975068119891013 92.6376021798365 17.981471389645783 93.78882833787465Q16.98787465940055 94.94005449591279 16.98787465940055 96.71117166212534Q16.98787465940055 98.39373297002723 17.529836512261586 99.5892370572207Q18.07179836512262 100.78474114441417 19.788010899182567 102.15735694822888Q21.50422343324251 103.52997275204359 25.026975476839244 105.74386920980925Q30.627247956403277 109.28610354223432 33.56287465940055 113.44822888283377Q36.498501362397825 117.61035422343323 36.498501362397825 123.89782016348772Z"/><path class="cin-name-glyph" style="--letter:6" d="M73.27454262358896 144.0H41.88882833787467V79.0H73.27454262358896V92.109243697479H57.76739976644609V103.85294117647058H72.0673997664461V116.96218487394958H57.76739976644609V130.70868347338936H73.27454262358896Z"/><path class="cin-name-glyph" style="--letter:7" d="M124.53882833787466 144.0H107.08168548073179L97.9816854807318 119.7843137254902L94.45311405216037 122.24229691876751V144.0H78.57454262358894V79.0H94.45311405216037V107.22128851540617Q94.91739976644608 105.30952380952381 95.7066854807318 103.26120448179272Q96.49597119501752 101.21288515406162 97.70311405216037 98.93697478991598L107.82454262358894 79.0H124.91025690930323L109.49597119501752 108.13165266106444Z"/><path class="cin-name-glyph" style="--letter:8" d="M175.06025690930323 144.0H159.27454262358893V116.87114845938376H146.08882833787465V144.0H130.2102569093032V79.0H146.08882833787465V103.57983193277312H159.27454262358893V79.0H175.06025690930323Z"/><path class="cin-name-glyph" style="--letter:9" d="M215.83168548073178 144.0 213.60311405216038 131.34593837535013H199.7673997664461L197.53882833787463 144.0H180.36025690930322L196.05311405216037 79.0H216.9459711950175L232.82454262358894 144.0ZM208.6816854807318 103.48879551820728Q208.0316854807318 99.84733893557423 207.56739976644607 96.47899159663865Q207.10311405216035 93.11064425770309 206.73168548073178 90.3795518207283Q206.45311405216037 92.92857142857143 205.89597119501752 96.29691876750701Q205.33882833787465 99.66526610644257 204.68882833787464 103.30672268907563L202.08882833787465 118.0546218487395H211.18882833787464Z"/><path class="cin-name-glyph" style="--letter:10" d="M255.7673997664461 79.0Q278.2388283378747 79.0 278.2388283378747 98.20868347338936Q278.2388283378747 109.49719887955183 269.6031140521604 115.687675070028L283.0673997664461 144.0H265.6102569093032L255.67454262358893 119.60224089635855H254.00311405216036V144.0H238.12454262358892V79.0ZM255.58168548073178 91.92717086834733H254.00311405216036V107.58543417366947H255.3959711950175Q261.9888283378747 107.58543417366947 261.9888283378747 99.0280112044818Q261.9888283378747 91.92717086834733 255.58168548073178 91.92717086834733Z"/><path class="cin-name-glyph" style="--letter:11" d="M319.31025690930323 79.0Q330.3602569093032 79.0 335.6995426235889 82.91456582633053Q341.03882833787463 86.82913165266106 341.03882833787463 95.20448179271709Q341.03882833787463 100.57563025210084 338.76382833787466 104.44467787114846Q336.4888283378746 108.31372549019608 332.6816854807318 109.49719887955183V109.95238095238096Q337.6959711950175 111.5 339.9245426235889 115.2780112044818Q342.15311405216033 119.05602240896359 342.15311405216033 124.9733893557423Q342.15311405216033 133.80392156862746 336.4888283378746 138.90196078431373Q330.8245426235889 144.0 321.0745426235889 144.0H300.36739976644606V79.0ZM319.31025690930323 104.30812324929971Q324.97454262358895 104.30812324929971 324.97454262358895 97.57142857142858Q324.97454262358895 91.56302521008404 319.03168548073177 91.56302521008404H316.2459711950175V104.30812324929971ZM316.2459711950175 116.41596638655463V131.1638655462185H319.86739976644606Q325.90311405216033 131.1638655462185 325.90311405216033 123.69887955182072Q325.90311405216033 120.23949579831933 324.3245426235889 118.32773109243698Q322.7459711950175 116.41596638655463 319.7745426235889 116.41596638655463Z"/><path class="cin-name-glyph" style="--letter:12" d="M382.92454262358893 144.0 380.6959711950175 131.34593837535013H366.8602569093032L364.6316854807318 144.0H347.45311405216034L363.14597119501747 79.0H384.03882833787463L399.91739976644607 144.0ZM375.7745426235889 103.48879551820728Q375.1245426235889 99.84733893557423 374.6602569093032 96.47899159663865Q374.1959711950175 93.11064425770309 373.8245426235889 90.3795518207283Q373.5459711950175 92.92857142857143 372.9888283378746 96.29691876750701Q372.43168548073174 99.66526610644257 371.78168548073177 103.30672268907563L369.18168548073174 118.0546218487395H378.28168548073177Z"/><path class="cin-name-glyph" style="--letter:13" d="M424.16025690930326 79.0Q435.2102569093032 79.0 440.54954262358893 82.91456582633053Q445.88882833787466 86.82913165266106 445.88882833787466 95.20448179271709Q445.88882833787466 100.57563025210084 443.6138283378747 104.44467787114846Q441.33882833787465 108.31372549019608 437.5316854807318 109.49719887955183V109.95238095238096Q442.5459711950175 111.5 444.7745426235889 115.2780112044818Q447.00311405216036 119.05602240896359 447.00311405216036 124.9733893557423Q447.00311405216036 133.80392156862746 441.33882833787465 138.90196078431373Q435.67454262358893 144.0 425.92454262358893 144.0H405.2173997664461V79.0ZM424.16025690930326 104.30812324929971Q429.82454262358897 104.30812324929971 429.82454262358897 97.57142857142858Q429.82454262358897 91.56302521008404 423.8816854807318 91.56302521008404H421.0959711950175V104.30812324929971ZM421.0959711950175 116.41596638655463V131.1638655462185H424.7173997664461Q430.75311405216036 131.1638655462185 430.75311405216036 123.69887955182072Q430.75311405216036 120.23949579831933 429.17454262358893 118.32773109243698Q427.5959711950175 116.41596638655463 424.6245426235889 116.41596638655463Z"/><path class="cin-name-glyph" style="--letter:14" d="M495.2515947151438 121.37569060773481Q495.2515947151438 132.5082872928177 489.6655449913869 138.25414364640886Q484.07949526763 144.0 473.5484179195637 144.0Q463.29206432840346 144.0 457.7975891902819 138.43370165745858Q452.30311405216037 132.86740331491714 452.30311405216037 121.73480662983427V79.00000000000001H467.9623681958068V121.01657458563537Q467.9623681958068 126.22375690607736 469.42756156597255 128.42334254143648Q470.8927549361383 130.6229281767956 473.7315670908344 130.6229281767956Q476.84510300243664 130.6229281767956 478.218721786967 128.4682320441989Q479.5923405714974 126.31353591160223 479.5923405714974 120.92679558011051V79.00000000000001H495.2515947151438Z"/></svg></h1>
+            <p class="cin-role cin-reveal" style="--delay:4.35s">CYBERSECURITY ANALYST</p>
+            <p class="cin-copy cin-reveal" style="--delay:4.65s">I explore vulnerabilities, build secure digital solutions and help aspiring security professionals learn through hands-on experience.</p>
+            <div class="cin-actions cin-reveal" style="--delay:4.95s"><a class="cin-primary" href="#projects">Explore my work <span>↗</span></a><a class="cin-secondary" href="#contact">Contact <span>↗</span></a></div>
+            <div class="cin-social cin-reveal" style="--delay:5.15s"><a href="https://www.linkedin.com/in/jakka-sekharbabu/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/SekharNaiyudu" target="_blank" rel="noopener noreferrer">GitHub</a><a href="mailto:sekharnaiyudu@gmail.com">Email</a></div>
+        </div>
+        <div class="cin-right">
+            <p class="cin-motto cin-reveal" style="--delay:4.5s"><span aria-hidden="true">✳</span> Building secure<br>digital experiences.</p>
+            <div class="cin-metrics">
+                <div class="cin-metric cin-reveal" style="--delay:4.75s"><strong data-count="6" data-pad="2">06</strong><span>FEATURED<br>PROJECTS</span></div>
+                <div class="cin-metric cin-reveal" style="--delay:5.0s"><strong data-count="2" data-pad="2">02</strong><span>SECURITY<br>ROLES</span></div>
+                <div class="cin-metric cin-reveal" style="--delay:5.25s"><strong>∞</strong><span>LEARNING<br>MINDSET</span></div>
             </div>
-
-
-            <div class="floating-node node-one">
-
-                <span>
-                    VAPT
-                </span>
-
-            </div>
-
-
-            <div class="floating-node node-two">
-
-                <span>
-                    RED TEAM
-                </span>
-
-            </div>
-
-
-            <div class="floating-node node-three">
-
-                <span>
-                    OSINT
-                </span>
-
-            </div>
-
-
-            <div class="floating-node node-four">
-
-                <span>
-                    AI
-                </span>
-
-            </div>
-
-            <div class="floating-node node-five">
-                <span>NETWORK</span>
-            </div>
-
-            <div class="floating-node node-six">
-            <span>Cyber Security</span>
-            </div>
-
-
-            <!-- =================================================
-     AI VOICE ASSISTANT CHARACTER
-================================================== -->
-
-<div class="ai-assistant-character">
-
-    <!-- Glowing platform -->
-    <div class="ai-platform">
-        <div class="platform-ring platform-ring-one"></div>
-        <div class="platform-ring platform-ring-two"></div>
-        <div class="platform-ring platform-ring-three"></div>
-        <div class="platform-core"></div>
+            <button class="cin-voice cin-reveal" style="--delay:5.5s" type="button" id="cinVoice" aria-pressed="false">▷ &nbsp; Play voice intro</button>
+            <audio id="cinAudio" preload="none" src="{{ url_for('static', filename='audio/portfolio-intro.mp3') }}"></audio>
+        </div>
+        <div class="cin-bottom cin-reveal" style="--delay:5.6s"><a href="#about">SCROLL TO EXPLORE <span>↓</span></a><span class="cin-chapter">01 / INTRODUCTION</span></div>
+        <button class="cin-replay" type="button" id="cinReplay" aria-label="Skip introduction animation">SKIP INTRO ↗</button>
     </div>
-
-    <!-- AI Character -->
-    <img
-        src="{{ url_for('static', filename='assets/ai-character.png') }}"
-        alt="AI Cybersecurity Assistant"
-        class="ai-character"
-    >
-
-    <!-- Assistant status -->
-    <div class="ai-assistant-status">
-        <span class="ai-status-dot"></span>
-        <span>AI ONLINE</span>
-    </div>
-
-    <!-- Voice button -->
-    <button
-        type="button"
-        class="ai-talk-button"
-        id="aiTalkButton"
-        aria-label="Talk to AI">
-
-        <span class="ai-mic-icon">🎙</span>
-        <span>Talk to AI</span>
-
-    </button>
-
-</div>
-
-        </div>
-
-
-        
-
-    </div>
-
-
-
-    <!-- =====================================================
-         HERO STATS
-    ====================================================== -->
-
-    <div class="container hero-stats">
-
-
-        <div class="stat-card">
-
-            <span class="stat-number">
-                01
-            </span>
-
-            <span class="stat-label">
-                Cybersecurity Mentor
-            </span>
-
-        </div>
-
-
-        <div class="stat-card">
-
-            <span class="stat-number">
-                02
-            </span>
-
-            <span class="stat-label">
-                Security Roles
-            </span>
-
-        </div>
-
-
-        <div class="stat-card">
-
-            <span class="stat-number">
-                06
-            </span>
-
-            <span class="stat-label">
-                Featured Projects
-            </span>
-
-        </div>
-
-
-        <div class="stat-card">
-
-            <span class="stat-number">
-                ∞
-            </span>
-
-            <span class="stat-label">
-                Learning Mindset
-            </span>
-
-        </div>
-
-
-    </div>
-
 </section>
 
 
@@ -497,88 +177,60 @@
      ABOUT
 ========================================================= -->
 
-<section id="about" class="section about-section">
-
-    <div class="container">
-
-        <div class="section-heading">
-
-            <span class="section-number">01</span>
-
-            <div>
-                <span class="section-label">PROFILE</span>
-
-                <h2>
-                    Professional
-                    <strong>Summary</strong>
-                </h2>
-            </div>
-
-        </div>
-
-        <div class="about-grid">
-
-            <div class="about-content">
-
-                <div class="section-tag">
-                    WHO AM I?
-                </div>
-
-                <p>
-                    Passionate Cybersecurity Analyst with practical
-                    experience in identifying security vulnerabilities
-                    and understanding how real-world attacks work.
-                </p>
-
-                <p>
-                    Experienced in penetration testing, red teaming,
-                    vulnerability assessment, and defensive security
-                    using tools such as Nmap, Burp Suite, Metasploit,
-                    and Wireshark.
-                </p>
-
-                <p>
-                    Familiar with OWASP Top 10, MITRE ATT&CK, IDS/IPS,
-                    firewalls, and social engineering, with a strong
-                    interest in learning, solving security challenges,
-                    and helping organizations improve their security.
-                </p>
-
-                <div class="about-highlights">
-
-                    <div>
-                        <span>01</span>
-                        <p>Security Testing</p>
-                    </div>
-
-                    <div>
-                        <span>02</span>
-                        <p>Vulnerability Research</p>
-                    </div>
-
-                    <div>
-                        <span>03</span>
-                        <p>Cybersecurity Training</p>
-                    </div>
-
-                </div>
-
-            </div>
-
-            <div class="about-right">
-
-                <img
-                    src="static/images/profile.png"
-                    alt="Profile"
-                    class="about-profile-image"
-                >
-
-            </div>
-
-        </div>
-
-    </div>
-
+<section id="about" class="identity-film" aria-labelledby="if-about-title">
+  <div class="if-composition">
+    <div class="if-chapter"><span>02 / ABOUT ME</span><span>PROFESSIONAL IDENTITY</span></div>
+    <div class="if-heading"><h2 id="if-about-title"><span>Three identities.</span> <strong>One vision.</strong></h2><p>Security. Software. Intelligent technology.</p></div>
+    <div class="if-roles"><article class="if-role" style="--if-order:0">
+      <figure class="if-visual" aria-hidden="true"><svg viewBox="0 0 600 530" class="if-art if-radar" fill="none">
+                    <defs><radialGradient id="ifRadarGlow"><stop stop-color="#f14a2d" stop-opacity=".18"/><stop offset="1" stop-color="#f14a2d" stop-opacity="0"/></radialGradient><linearGradient id="ifRadarSweep"><stop stop-color="#ff6c41" stop-opacity="0"/><stop offset="1" stop-color="#ff6c41" stop-opacity=".3"/></linearGradient></defs>
+                    <circle cx="300" cy="258" r="237" fill="url(#ifRadarGlow)"/>
+                    <g stroke="#77392e" stroke-width="1"><circle cx="300" cy="258" r="210" stroke-dasharray="2 8"/><circle cx="300" cy="258" r="168"/><circle cx="300" cy="258" r="118"/><circle cx="300" cy="258" r="68"/><path d="M90 258H510M300 48V468M151 109L449 407M449 109L151 407" stroke-dasharray="4 7"/></g>
+                    <g class="if-radar-arm"><path d="M300 258L166 96 A210 210 0 0 1 300 48Z" fill="url(#ifRadarSweep)"/><path d="M300 258V48" stroke="#ff7953" stroke-width="2.5"/><circle cx="300" cy="48" r="4" fill="#ff926a"/></g>
+                    <g stroke="#f14a2d" stroke-width="1.5"><circle cx="190" cy="155" r="8"/><circle cx="408" cy="190" r="8"/><circle cx="362" cy="373" r="8"/><path d="M190 155L142 112H66M408 190L464 142H549M362 373L412 419H537"/></g>
+                    <g fill="#f5a38d"><circle cx="190" cy="155" r="3"/><circle cx="408" cy="190" r="3"/><circle cx="362" cy="373" r="3"/></g>
+                    <g fill="#bba39a" font-size="12" font-family="monospace" letter-spacing="1"></g>
+                    <path d="M300 210L338 225V258C338 286 300 306 300 306S262 286 262 258V225Z" fill="#17100e" stroke="#fa5837" stroke-width="2"/><path d="M284 256L296 268L318 245" stroke="#ffd5bf" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg></figure>
+      <div class="if-role-copy"><p class="if-kicker"><span>01</span> / CYBERSECURITY</p>
+      <h3 class="if-title"><span>THE ANALYST<b>.</b></span></h3>
+      <p class="if-description">Discover vulnerabilities, understand threats and turn findings into stronger security.</p>
+      <p class="if-keywords">VAPT / WEB SECURITY / THREAT ANALYSIS</p></div>
+    </article>
+<article class="if-role" style="--if-order:1">
+      <figure class="if-visual" aria-hidden="true"><svg viewBox="0 0 600 530" class="if-art if-blueprint" fill="none">
+                    <defs><pattern id="ifGrid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" stroke="#44251f" stroke-width=".65"/></pattern><linearGradient id="ifLayer" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d84427" stop-opacity=".21"/><stop offset="1" stop-color="#1b1110" stop-opacity=".45"/></linearGradient></defs>
+                    <rect x="52" y="42" width="496" height="446" fill="url(#ifGrid)" opacity=".6"/>
+                    <g stroke="#733c31" stroke-width="1" stroke-dasharray="4 7"><path d="M300 64V466M70 265H530M110 398L490 132M110 132L490 398"/></g>
+                    <g class="if-layer if-layer-bottom"><path d="M300 280L480 371L300 462L120 371Z" fill="url(#ifLayer)" stroke="#aa4935" stroke-width="1.5"/><path d="M120 371V392L300 483L480 392V371M300 462V483" stroke="#78352a"/><path d="M195 371L300 318L405 371L300 424Z" stroke="#a34634"/></g>
+                    <g class="if-layer if-layer-middle"><path d="M300 192L480 283L300 374L120 283Z" fill="#1e100d" stroke="#e95636" stroke-width="1.7"/><path d="M120 283V304L300 395L480 304V283M300 374V395" stroke="#ac4633"/><path d="M236 283L300 250L364 283L300 315Z" fill="#d84225" fill-opacity=".24" stroke="#ec6b48"/><path d="M236 283L180 255M364 283L420 255M300 315V350" stroke="#f17a58" stroke-dasharray="4 6"/></g>
+                    <g class="if-layer if-layer-top"><path d="M300 88L480 179L300 270L120 179Z" fill="#25120e" fill-opacity=".92" stroke="#ff744f" stroke-width="2"/><path d="M120 179V200L300 291L480 200V179M300 270V291" stroke="#d64a31"/><path d="M226 179L270 157L292 168L248 190Z M308 169L352 147L374 158L330 180Z M278 204L322 182L344 193L300 215Z" fill="#f14a2d" fill-opacity=".24" stroke="#f48c70"/></g>
+                    <path d="M481 179H535M481 283H535M481 371H535" stroke="#ba5843"/>
+                    <g font-family="monospace" font-size="12" letter-spacing="1" fill="#bba39a"></g>
+                </svg></figure>
+      <div class="if-role-copy"><p class="if-kicker"><span>02</span> / DEVELOPMENT</p>
+      <h3 class="if-title"><span>THE ARCHITECT<b>.</b></span></h3>
+      <p class="if-description">Transform ideas into practical web applications, digital systems and workflows.</p>
+      <p class="if-keywords">FULL STACK / SYSTEM DESIGN / DEPLOYMENT</p></div>
+    </article>
+<article class="if-role" style="--if-order:2">
+      <figure class="if-visual" aria-hidden="true"><svg viewBox="0 0 600 530" class="if-art if-network" fill="none">
+                    <defs><radialGradient id="ifNodeGlow"><stop stop-color="#ed4b2d" stop-opacity=".22"/><stop offset="1" stop-color="#ed4b2d" stop-opacity="0"/></radialGradient></defs>
+                    <circle cx="300" cy="260" r="235" fill="url(#ifNodeGlow)"/>
+                    <g stroke="#6f352b" stroke-width="1"><circle cx="300" cy="260" r="203" stroke-dasharray="2 7"/><circle cx="300" cy="260" r="153"/><circle cx="300" cy="260" r="103"/><path d="M115 143L300 260L485 143M100 350L300 260L500 350M300 57V463M115 143L100 350L300 463L500 350L485 143L300 57Z"/></g>
+                    <g class="if-network-pulse" stroke="#f66c47" stroke-width="1.8" stroke-dasharray="5 10"><path d="M115 143L300 260L485 143M100 350L300 260L500 350M300 57V463"/></g>
+                    <g fill="#21100d" stroke="#ec5838" stroke-width="1.5"><circle cx="115" cy="143" r="20"/><circle cx="485" cy="143" r="20"/><circle cx="100" cy="350" r="20"/><circle cx="500" cy="350" r="20"/><circle cx="300" cy="57" r="20"/><circle cx="300" cy="463" r="20"/></g>
+                    <g fill="#ffd1bd"><circle cx="115" cy="143" r="4"/><circle cx="485" cy="143" r="4"/><circle cx="100" cy="350" r="4"/><circle cx="500" cy="350" r="4"/><circle cx="300" cy="57" r="4"/><circle cx="300" cy="463" r="4"/></g>
+                    <g class="if-ai-core"><path d="M300 194L357 227V293L300 326L243 293V227Z" fill="#24110e" stroke="#ff714d" stroke-width="2"/><path d="M300 210L343 235V285L300 310L257 285V235Z" stroke="#ad4c38"/><text x="300" y="272" text-anchor="middle" font-size="35" font-weight="700" font-family="Arial,sans-serif" fill="#fff0e8" letter-spacing="3">AI</text></g>
+                    <g fill="#bba39a" font-size="12" font-family="monospace" letter-spacing="1"></g>
+                </svg></figure>
+      <div class="if-role-copy"><p class="if-kicker"><span>03</span> / CREATIVE TECHNOLOGY</p>
+      <h3 class="if-title"><span>THE INNOVATOR<b>.</b></span></h3>
+      <p class="if-description">Explore AI and automation to create smarter tools and meaningful digital experiences.</p>
+      <p class="if-keywords">AI / AUTOMATION / CREATIVE TECH</p></div>
+    </article></div>
+    <div class="if-scene-footer"><span>02 / IDENTITY</span><a class="if-next" href="#skills">EXPLORE SKILLS <b>↓</b></a></div>
+  </div>
 </section>
 
 
@@ -587,274 +239,16 @@
      SKILLS
 ========================================================= -->
 
-<section id="skills"
-         class="section skills-section">
-
-    <div class="container">
-
-
-        <div class="section-heading">
-
-            <span class="section-number">
-                02
-            </span>
-
-
-            <div>
-
-                <span class="section-label">
-                    ARSENAL
-                </span>
-
-
-                <h2>
-
-                    Technical
-
-                    <strong>
-                        Skills
-                    </strong>
-
-                </h2>
-
-            </div>
-
-        </div>
-
-
-
-        <div class="skills-grid">
-
-
-            <article class="skill-card cyber-card">
-
-
-                <div class="skill-icon">
-                    &lt;/&gt;
-                </div>
-
-
-                <h3>
-                    Security Tools
-                </h3>
-
-
-                <div class="skill-tags">
-
-                    <span>
-                        Metasploit
-                    </span>
-
-                    <span>
-                        Burp Suite
-                    </span>
-
-                    <span>
-                        Wireshark
-                    </span>
-
-                    <span>
-                        Nmap
-                    </span>
-
-                    <span>
-                        Aircrack-ng
-                    </span>
-
-                    <span>
-                        Hydra
-                    </span>
-
-                    <span>
-                        John the Ripper
-                    </span>
-
-                </div>
-
-            </article>
-
-
-
-            <article class="skill-card cyber-card">
-
-
-                <div class="skill-icon">
-                    OS
-                </div>
-
-
-                <h3>
-                    Operating Systems
-                </h3>
-
-
-                <div class="skill-tags">
-
-                    <span>
-                        Kali Linux
-                    </span>
-
-                    <span>
-                        Parrot OS
-                    </span>
-
-                    <span>
-                        Windows
-                    </span>
-
-                    <span>
-                        Android
-                    </span>
-
-                </div>
-
-            </article>
-
-
-
-            <article class="skill-card cyber-card">
-
-
-                <div class="skill-icon">
-                    01
-                </div>
-
-
-                <h3>
-                    Cybersecurity
-                </h3>
-
-
-                <div class="skill-tags">
-
-                    <span>
-                        Vulnerability Assessment
-                    </span>
-
-                    <span>
-                        Penetration Testing
-                    </span>
-
-                    <span>
-                        Web Security
-                    </span>
-
-                    <span>
-                        Network Security
-                    </span>
-
-                    <span>
-                        OSINT
-                    </span>
-
-                    <span>
-                        Steganography
-                    </span>
-
-                    <span>
-                        Malware Analysis
-                    </span>
-
-                </div>
-
-            </article>
-
-
-
-            <article class="skill-card cyber-card">
-
-
-                <div class="skill-icon">
-                    #
-                </div>
-
-
-                <h3>
-                    Security Knowledge
-                </h3>
-
-
-                <div class="skill-tags">
-
-                    <span>
-                        OWASP Top 10
-                    </span>
-
-                    <span>
-                        MITRE ATT&CK
-                    </span>
-
-                    <span>
-                        Social Engineering
-                    </span>
-
-                    <span>
-                        IDS/IPS
-                    </span>
-
-                    <span>
-                        Firewalls
-                    </span>
-
-                </div>
-
-            </article>
-
-
-
-            <article class="skill-card cyber-card">
-
-
-                <div class="skill-icon">
-                    ∞
-                </div>
-
-
-                <h3>
-                    Professional Skills
-                </h3>
-
-
-                <div class="skill-tags">
-
-                    <span>
-                        Communication
-                    </span>
-
-                    <span>
-                        Team Collaboration
-                    </span>
-
-                    <span>
-                        Technical Reporting
-                    </span>
-
-                    <span>
-                        Time Management
-                    </span>
-
-                    <span>
-                        Problem Solving
-                    </span>
-
-                    <span>
-                        Cybersecurity Awareness
-                    </span>
-
-                    <span>
-                        Public Speaking
-                    </span>
-
-                </div>
-
-            </article>
-
-
-        </div>
-
-    </div>
-
-</section>
+<section id="skills" class="technical-arsenal" aria-labelledby="ts-title">
+<div class="ts-shell">
+<div class="ts-chapter"><span>03 / TECHNICAL SKILLS</span><span>TOOLS · KNOWLEDGE · EXECUTION</span></div>
+<header class="ts-heading"><div class="ts-heading-mask"><h2 id="ts-title"><span class="ts-title-ink">Technical <strong>arsenal.</strong></span><span class="ts-title-edge" aria-hidden="true">Technical <strong>arsenal.</strong></span></h2></div><p>Capabilities shaped by hands-on practice.</p></header>
+<div class="ts-workspace">
+<div class="ts-index"><div class="ts-index-label"><span>CAPABILITY INDEX</span><span>01 — 07</span></div><div class="ts-tabs" aria-label="Skill categories"><button type="button" class="ts-tab" id="ts-tab-0" data-ts-index="0" aria-controls="ts-panel-0"><span class="ts-tab-num">01</span><span class="ts-tab-name">Security Tools</span><span class="ts-tab-arrow" aria-hidden="true">↗</span></button><button type="button" class="ts-tab" id="ts-tab-1" data-ts-index="1" aria-controls="ts-panel-1"><span class="ts-tab-num">02</span><span class="ts-tab-name">Cybersecurity</span><span class="ts-tab-arrow" aria-hidden="true">↗</span></button><button type="button" class="ts-tab" id="ts-tab-2" data-ts-index="2" aria-controls="ts-panel-2"><span class="ts-tab-num">03</span><span class="ts-tab-name">Security Knowledge</span><span class="ts-tab-arrow" aria-hidden="true">↗</span></button><button type="button" class="ts-tab" id="ts-tab-3" data-ts-index="3" aria-controls="ts-panel-3"><span class="ts-tab-num">04</span><span class="ts-tab-name">Operating Systems</span><span class="ts-tab-arrow" aria-hidden="true">↗</span></button><button type="button" class="ts-tab" id="ts-tab-4" data-ts-index="4" aria-controls="ts-panel-4"><span class="ts-tab-num">05</span><span class="ts-tab-name">Development</span><span class="ts-tab-arrow" aria-hidden="true">↗</span></button><button type="button" class="ts-tab" id="ts-tab-5" data-ts-index="5" aria-controls="ts-panel-5"><span class="ts-tab-num">06</span><span class="ts-tab-name">AI &amp; Automation</span><span class="ts-tab-arrow" aria-hidden="true">↗</span></button><button type="button" class="ts-tab" id="ts-tab-6" data-ts-index="6" aria-controls="ts-panel-6"><span class="ts-tab-num">07</span><span class="ts-tab-name">Professional Skills</span><span class="ts-tab-arrow" aria-hidden="true">↗</span></button></div></div>
+<div class="ts-display"><div class="ts-display-grid" aria-hidden="true"></div><div class="ts-signal" aria-hidden="true"><svg viewBox="0 0 640 86" preserveAspectRatio="none" fill="none"><path d="M0 68H93L120 41H195L222 68H295L338 25H413L443 55H507L537 25H640" stroke="#66352a" stroke-width="1" vector-effect="non-scaling-stroke"/><path class="ts-signal-path" d="M0 68H93L120 41H195L222 68H295L338 25H413L443 55H507L537 25H640" stroke="#ff7b52" stroke-width="2" vector-effect="non-scaling-stroke" stroke-dasharray="22 640"/><g fill="#f14a2d"><circle cx="120" cy="41" r="3"/><circle cx="338" cy="25" r="3"/><circle cx="537" cy="25" r="3"/></g></svg></div><article id="ts-panel-0" class="ts-panel" aria-labelledby="ts-tab-0"><div class="ts-panel-top"><span>TOOLSET / 01</span><span>07 ENTRIES</span></div><h3 class="ts-panel-title"><span>Security Tools<b>.</b></span></h3><p class="ts-panel-desc">Practical tools for authorized security testing and analysis.</p><ul class="ts-skill-list"><li style="--ts-item:0"><span class="ts-skill-marker" aria-hidden="true"></span><span>Metasploit</span></li><li style="--ts-item:1"><span class="ts-skill-marker" aria-hidden="true"></span><span>Burp Suite</span></li><li style="--ts-item:2"><span class="ts-skill-marker" aria-hidden="true"></span><span>Wireshark</span></li><li style="--ts-item:3"><span class="ts-skill-marker" aria-hidden="true"></span><span>Nmap</span></li><li style="--ts-item:4"><span class="ts-skill-marker" aria-hidden="true"></span><span>Aircrack-ng</span></li><li style="--ts-item:5"><span class="ts-skill-marker" aria-hidden="true"></span><span>Hydra</span></li><li style="--ts-item:6"><span class="ts-skill-marker" aria-hidden="true"></span><span>John the Ripper</span></li></ul></article><article id="ts-panel-1" class="ts-panel" aria-labelledby="ts-tab-1"><div class="ts-panel-top"><span>ASSESSMENT / 02</span><span>07 ENTRIES</span></div><h3 class="ts-panel-title"><span>Cybersecurity<b>.</b></span></h3><p class="ts-panel-desc">Discover weaknesses, analyze exposure and strengthen security.</p><ul class="ts-skill-list"><li style="--ts-item:0"><span class="ts-skill-marker" aria-hidden="true"></span><span>Vulnerability Assessment</span></li><li style="--ts-item:1"><span class="ts-skill-marker" aria-hidden="true"></span><span>Penetration Testing</span></li><li style="--ts-item:2"><span class="ts-skill-marker" aria-hidden="true"></span><span>Web Security</span></li><li style="--ts-item:3"><span class="ts-skill-marker" aria-hidden="true"></span><span>Network Security</span></li><li style="--ts-item:4"><span class="ts-skill-marker" aria-hidden="true"></span><span>OSINT</span></li><li style="--ts-item:5"><span class="ts-skill-marker" aria-hidden="true"></span><span>Steganography</span></li><li style="--ts-item:6"><span class="ts-skill-marker" aria-hidden="true"></span><span>Malware Analysis</span></li></ul></article><article id="ts-panel-2" class="ts-panel" aria-labelledby="ts-tab-2"><div class="ts-panel-top"><span>FRAMEWORKS / 03</span><span>05 ENTRIES</span></div><h3 class="ts-panel-title"><span>Security Knowledge<b>.</b></span></h3><p class="ts-panel-desc">Security concepts and frameworks that inform technical decisions.</p><ul class="ts-skill-list"><li style="--ts-item:0"><span class="ts-skill-marker" aria-hidden="true"></span><span>OWASP Top 10</span></li><li style="--ts-item:1"><span class="ts-skill-marker" aria-hidden="true"></span><span>MITRE ATT&amp;CK</span></li><li style="--ts-item:2"><span class="ts-skill-marker" aria-hidden="true"></span><span>Social Engineering</span></li><li style="--ts-item:3"><span class="ts-skill-marker" aria-hidden="true"></span><span>IDS/IPS</span></li><li style="--ts-item:4"><span class="ts-skill-marker" aria-hidden="true"></span><span>Firewalls</span></li></ul></article><article id="ts-panel-3" class="ts-panel" aria-labelledby="ts-tab-3"><div class="ts-panel-top"><span>ENVIRONMENTS / 04</span><span>04 ENTRIES</span></div><h3 class="ts-panel-title"><span>Operating Systems<b>.</b></span></h3><p class="ts-panel-desc">Platforms used for development, investigation and lab practice.</p><ul class="ts-skill-list"><li style="--ts-item:0"><span class="ts-skill-marker" aria-hidden="true"></span><span>Kali Linux</span></li><li style="--ts-item:1"><span class="ts-skill-marker" aria-hidden="true"></span><span>Parrot OS</span></li><li style="--ts-item:2"><span class="ts-skill-marker" aria-hidden="true"></span><span>Windows</span></li><li style="--ts-item:3"><span class="ts-skill-marker" aria-hidden="true"></span><span>Android</span></li></ul></article><article id="ts-panel-4" class="ts-panel" aria-labelledby="ts-tab-4"><div class="ts-panel-top"><span>ENGINEERING / 05</span><span>08 ENTRIES</span></div><h3 class="ts-panel-title"><span>Development<b>.</b></span></h3><p class="ts-panel-desc">Technologies used to build web applications and practical tools.</p><ul class="ts-skill-list"><li style="--ts-item:0"><span class="ts-skill-marker" aria-hidden="true"></span><span>Python</span></li><li style="--ts-item:1"><span class="ts-skill-marker" aria-hidden="true"></span><span>JavaScript</span></li><li style="--ts-item:2"><span class="ts-skill-marker" aria-hidden="true"></span><span>HTML</span></li><li style="--ts-item:3"><span class="ts-skill-marker" aria-hidden="true"></span><span>CSS</span></li><li style="--ts-item:4"><span class="ts-skill-marker" aria-hidden="true"></span><span>Flask</span></li><li style="--ts-item:5"><span class="ts-skill-marker" aria-hidden="true"></span><span>FastAPI</span></li><li style="--ts-item:6"><span class="ts-skill-marker" aria-hidden="true"></span><span>Next.js</span></li><li style="--ts-item:7"><span class="ts-skill-marker" aria-hidden="true"></span><span>SQLite</span></li></ul></article><article id="ts-panel-5" class="ts-panel" aria-labelledby="ts-tab-5"><div class="ts-panel-top"><span>INTELLIGENCE / 06</span><span>04 ENTRIES</span></div><h3 class="ts-panel-title"><span>AI &amp; Automation<b>.</b></span></h3><p class="ts-panel-desc">Applied AI and automation for smarter digital workflows.</p><ul class="ts-skill-list"><li style="--ts-item:0"><span class="ts-skill-marker" aria-hidden="true"></span><span>AI workflows</span></li><li style="--ts-item:1"><span class="ts-skill-marker" aria-hidden="true"></span><span>Prompt Engineering</span></li><li style="--ts-item:2"><span class="ts-skill-marker" aria-hidden="true"></span><span>Command generation</span></li><li style="--ts-item:3"><span class="ts-skill-marker" aria-hidden="true"></span><span>Workflow Automation</span></li></ul></article><article id="ts-panel-6" class="ts-panel" aria-labelledby="ts-tab-6"><div class="ts-panel-top"><span>COLLABORATION / 07</span><span>07 ENTRIES</span></div><h3 class="ts-panel-title"><span>Professional Skills<b>.</b></span></h3><p class="ts-panel-desc">Communicate findings, collaborate and share practical knowledge.</p><ul class="ts-skill-list"><li style="--ts-item:0"><span class="ts-skill-marker" aria-hidden="true"></span><span>Communication</span></li><li style="--ts-item:1"><span class="ts-skill-marker" aria-hidden="true"></span><span>Team Collaboration</span></li><li style="--ts-item:2"><span class="ts-skill-marker" aria-hidden="true"></span><span>Technical Reporting</span></li><li style="--ts-item:3"><span class="ts-skill-marker" aria-hidden="true"></span><span>Time Management</span></li><li style="--ts-item:4"><span class="ts-skill-marker" aria-hidden="true"></span><span>Problem Solving</span></li><li style="--ts-item:5"><span class="ts-skill-marker" aria-hidden="true"></span><span>Cybersecurity Awareness</span></li><li style="--ts-item:6"><span class="ts-skill-marker" aria-hidden="true"></span><span>Public Speaking</span></li></ul></article></div>
+</div>
+<div class="ts-footer"><span>03 / CAPABILITIES</span><a href="#experience">EXPLORE EXPERIENCE <b aria-hidden="true">↓</b></a></div>
+</div></section>
 
 
 
@@ -862,173 +256,24 @@
      EXPERIENCE
 ========================================================= -->
 
-<section id="experience"
-         class="section experience-section">
-
-    <div class="container">
-
-
-        <div class="section-heading">
-
-            <span class="section-number">
-                03
-            </span>
-
-
-            <div>
-
-                <span class="section-label">
-                    CAREER
-                </span>
-
-
-                <h2>
-
-                    Work
-
-                    <strong>
-                        Experience
-                    </strong>
-
-                </h2>
-
-            </div>
-
-        </div>
-
-
-
-        <div class="timeline">
-
-
-            <article class="timeline-item">
-
-
-                <div class="timeline-marker">
-                    01
-                </div>
-
-
-                <div class="timeline-content cyber-card">
-
-
-                    <span class="timeline-date">
-                        Mar 2025 – Present
-                    </span>
-
-
-                    <h3>
-                        Cybersecurity Mentor
-                    </h3>
-
-
-                    <h4>
-                        SynthoQuest Pvt. Ltd., Guntur
-                    </h4>
-
-
-                    <ul>
-
-                        <li>
-                            Conduct cybersecurity training sessions on
-                            ethical hacking, VAPT, and security fundamentals.
-                        </li>
-
-                        <li>
-                            Guide students through hands-on exercises using
-                            Nmap, Burp Suite, Wireshark, and Metasploit.
-                        </li>
-
-                        <li>
-                            Conduct workshops and cybersecurity awareness
-                            sessions for students.
-                        </li>
-
-                        <li>
-                            Support students in cybersecurity projects,
-                            practical labs, and technical challenges.
-                        </li>
-
-                        <li>
-                            Prepare simple learning materials and practical
-                            exercises to help students understand
-                            cybersecurity concepts.
-                        </li>
-
-                    </ul>
-
-
-                </div>
-
-            </article>
-
-
-
-            <article class="timeline-item">
-
-
-                <div class="timeline-marker">
-                    02
-                </div>
-
-
-                <div class="timeline-content cyber-card">
-
-
-                    <span class="timeline-date">
-                        Nov 2024 – Mar 2025
-                    </span>
-
-
-                    <h3>
-                        Cybersecurity Intern
-                    </h3>
-
-
-                    <h4>
-                        SynthoQuest Pvt. Ltd., Guntur
-                    </h4>
-
-
-                    <ul>
-
-                        <li>
-                            Performed vulnerability assessments using
-                            Nmap, Nikto, and OpenVAS.
-                        </li>
-
-                        <li>
-                            Conducted basic web application security testing
-                            using Burp Suite and SQLMap.
-                        </li>
-
-                        <li>
-                            Documented security findings and prepared
-                            vulnerability assessment reports.
-                        </li>
-
-                        <li>
-                            Developed small Python scripts to automate
-                            basic reconnaissance tasks.
-                        </li>
-
-                        <li>
-                            Worked with the team on phishing and social
-                            engineering simulations.
-                        </li>
-
-                    </ul>
-
-
-                </div>
-
-            </article>
-
-
-        </div>
-
+<section id="experience" class="career-chapter" aria-labelledby="ce-title">
+    <div class="ce-shell">
+      <div class="ce-chapter"><span>04 / WORK EXPERIENCE</span><span>LEARN · EXECUTE · MENTOR</span></div>
+      <div class="ce-heading"><h2 id="ce-title" aria-label="Work experience"><span class="ce-ink">Work <strong>experience.</strong></span><span class="ce-edge" aria-hidden="true">Work <strong>experience.</strong></span></h2><p>From hands-on security testing<br> to guiding the next generation.</p></div>
+      <div class="ce-company"><div><span class="ce-company-label">PROFESSIONAL JOURNEY</span><h3>SynthoQuest <span>Pvt. Ltd.</span></h3></div><span class="ce-location">GUNTUR, INDIA</span></div>
+      <div class="ce-timeline"><div class="ce-rail" aria-hidden="true"><span></span></div><article class="ce-role" style="--ce-role:0">
+       <div class="ce-date"><span class="ce-node" aria-hidden="true"></span><time>Nov 2024 – Mar 2025</time><span class="ce-status">FOUNDATION</span></div>
+       <div class="ce-role-inner"><div class="ce-role-top"><span>ROLE / 01</span><span class="ce-role-num" aria-hidden="true">01</span></div>
+       <h3 aria-label="Cybersecurity Intern"><span>Cybersecurity</span><strong>Intern<b>.</b></strong></h3>
+       <ul class="ce-duties"><li style="--ce-i:0">Vulnerability assessments with Nmap, Nikto and OpenVAS.</li><li style="--ce-i:1">Web application testing with Burp Suite and SQLMap.</li><li style="--ce-i:2">Documented findings and vulnerability assessment reports.</li><li style="--ce-i:3">Python scripts for basic reconnaissance automation.</li><li style="--ce-i:4">Team phishing and social engineering simulations.</li></ul></div>
+    </article><article class="ce-role" style="--ce-role:1">
+       <div class="ce-date"><span class="ce-node" aria-hidden="true"></span><time>Mar 2025 – Present</time><span class="ce-status">CURRENT ROLE</span></div>
+       <div class="ce-role-inner"><div class="ce-role-top"><span>ROLE / 02</span><span class="ce-role-num" aria-hidden="true">02</span></div>
+       <h3 aria-label="Cybersecurity Mentor"><span>Cybersecurity</span><strong>Mentor<b>.</b></strong></h3>
+       <ul class="ce-duties"><li style="--ce-i:0">Training in ethical hacking, VAPT and security fundamentals.</li><li style="--ce-i:1">Guided hands-on labs with Nmap, Burp Suite, Wireshark and Metasploit.</li><li style="--ce-i:2">Cybersecurity workshops and awareness sessions.</li><li style="--ce-i:3">Student projects, practical labs and technical challenges.</li><li style="--ce-i:4">Developed learning materials and practical exercises.</li></ul></div>
+    </article></div>
+      <div class="ce-footer"><span>04 / CAREER</span><a href="#projects">EXPLORE PROJECTS <b aria-hidden="true">↓</b></a></div>
     </div>
-
 </section>
 
 
@@ -1037,1494 +282,75 @@
      PROJECTS
 ========================================================= -->
 
-<section id="projects"
-         class="section projects-section">
-
-    <div class="container">
-
-
-        <div class="section-heading">
-
-            <span class="section-number">
-                04
-            </span>
-
-
-            <div>
-
-                <span class="section-label">
-                    LAB
-                </span>
-
-
-                <h2>
-
-                    Featured
-
-                    <strong>
-                        Projects
-                    </strong>
-
-                </h2>
-
-            </div>
-
-        </div>
-
-
-
-        <div class="projects-grid">
-
-
-
-            <article class="project-card cyber-card">
-
-
-                <div class="project-number">
-                    01
-                </div>
-
-
-                <div class="project-visual">
-                    <span>
-                        WAR-ROOM
-                    </span>
-                </div>
-
-
-                <div class="project-content">
-
-
-                    <span class="project-category">
-                        CYBERSECURITY PLATFORM
-                    </span>
-
-
-                    <h3>
-                        WAR-ROOM
-                    </h3>
-
-
-                    <p>
-
-                        Built a platform to manage cybersecurity workshops
-                        and hackathons in one place. It handles student
-                        registration, challenges, toolkit sharing, answer
-                        submission, scoring, and leaderboards.
-
-                    </p>
-
-
-                    <div class="project-tech">
-
-                        <span>
-                            FastAPI
-                        </span>
-
-                        <span>
-                            Python
-                        </span>
-
-                        <span>
-                            SQLite
-                        </span>
-
-                        <span>
-                            HTML
-                        </span>
-
-                        <span>
-                            CSS
-                        </span>
-
-                        <span>
-                            JavaScript
-                        </span>
-
-                    </div>
-
-
-                    <a href="https://github.com/SekharNaiyudu/WAR-ROOM"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       class="project-link">
-
-                        View Project →
-
-                    </a>
-
-
-                </div>
-
-            </article>
-
-
-
-            <article class="project-card cyber-card">
-
-
-                <div class="project-number">
-                    02
-                </div>
-
-
-                <div class="project-visual">
-                    <span>
-                        COMMANDGPT
-                    </span>
-                </div>
-
-
-                <div class="project-content">
-
-
-                    <span class="project-category">
-                        AI + CYBERSECURITY
-                    </span>
-
-
-                    <h3>
-                        CommandGPT
-                    </h3>
-
-
-                    <p>
-
-                        Built an AI-based assistant that helps users
-                        understand and generate Linux and cybersecurity
-                        commands, making command-line tasks easier to learn
-                        during cybersecurity practice.
-
-                    </p>
-
-
-                    <div class="project-tech">
-
-                        <span>
-                            AI
-                        </span>
-
-                        <span>
-                            Linux
-                        </span>
-
-                        <span>
-                            Cybersecurity
-                        </span>
-
-                    </div>
-
-
-                    <a href="https://github.com/SekharNaiyudu/CommandGPT"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       class="project-link">
-
-                        View Project →
-
-                    </a>
-
-
-                </div>
-
-            </article>
-
-
-
-            <article class="project-card cyber-card">
-
-
-                <div class="project-number">
-                    03
-                </div>
-
-
-                <div class="project-visual">
-                    <span>
-                        PHISHSNARE
-                    </span>
-                </div>
-
-
-                <div class="project-content">
-
-
-                    <span class="project-category">
-                        SECURITY TOOL
-                    </span>
-
-
-                    <h3>
-                        PhishSnare
-                    </h3>
-
-
-                    <p>
-
-                        Built a command-line tool to check URLs for common
-                        phishing indicators such as suspicious keywords,
-                        IP-based URLs, and URL patterns.
-
-                    </p>
-
-
-                    <div class="project-tech">
-
-                        <span>
-                            Python
-                        </span>
-
-                        <span>
-                            CLI
-                        </span>
-
-                        <span>
-                            Security
-                        </span>
-
-                    </div>
-
-
-                    <a href="https://github.com/SekharNaiyudu/phishsnare-cli"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       class="project-link">
-
-                        View Project →
-
-                    </a>
-
-
-                </div>
-
-            </article>
-
-
-
-            <article class="project-card cyber-card">
-
-
-                <div class="project-number">
-                    04
-                </div>
-
-
-                <div class="project-visual">
-                    <span>
-                        STEGCLOAK
-                    </span>
-                </div>
-
-
-                <div class="project-content">
-
-
-                    <span class="project-category">
-                        STEGANOGRAPHY
-                    </span>
-
-
-                    <h3>
-                        StegCloak
-                    </h3>
-
-
-                    <p>
-
-                        Built a tool to hide and extract messages inside
-                        image files using the LSB technique with password
-                        protection for hidden data.
-
-                    </p>
-
-
-                    <div class="project-tech">
-
-                        <span>
-                            Python
-                        </span>
-
-                        <span>
-                            LSB
-                        </span>
-
-                        <span>
-                            Steganography
-                        </span>
-
-                    </div>
-
-
-                    <a href="https://github.com/SekharNaiyudu/stegcloak"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       class="project-link">
-
-                        View Project →
-
-                    </a>
-
-
-                </div>
-
-            </article>
-
-
-
-            <article class="project-card cyber-card">
-
-
-                <div class="project-number">
-                    05
-                </div>
-
-
-                <div class="project-visual">
-                    <span>
-                        SQ-CERT
-                    </span>
-                </div>
-
-
-                <div class="project-content">
-
-
-                    <span class="project-category">
-                        WEB APPLICATION
-                    </span>
-
-
-                    <h3>
-                        SynthoQuest Certificate Generator
-                    </h3>
-
-
-                    <p>
-
-                        Built a web-based tool to generate certificates
-                        using predefined templates and student details.
-                        Automated certificate numbering and generation.
-
-                    </p>
-
-
-                    <div class="project-tech">
-
-                        <span>
-                            Python
-                        </span>
-
-                        <span>
-                            Flask
-                        </span>
-
-                    </div>
-
-
-                    <a href="https://github.com/SekharNaiyudu/synthoquest-certificate-generator"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       class="project-link">
-
-                        View Project →
-
-                    </a>
-
-
-                </div>
-
-            </article>
-
-
-
-            <article class="project-card cyber-card">
-
-
-                <div class="project-number">
-                    06
-                </div>
-
-
-                <div class="project-visual">
-                    <span>
-                        KEYVENOM
-                    </span>
-                </div>
-
-
-                <div class="project-content">
-
-
-                    <span class="project-category">
-                        SECURITY TESTING
-                    </span>
-
-
-                    <h3>
-                        KeyVenom
-                    </h3>
-
-
-                    <p>
-
-                        Built a security testing tool that automates parts
-                        of the payload generation and testing process using
-                        Metasploit in controlled lab environments.
-
-                    </p>
-
-
-                    <div class="project-tech">
-
-                        <span>
-                            Shell
-                        </span>
-
-                        <span>
-                            Metasploit
-                        </span>
-
-                        <span>
-                            Security Testing
-                        </span>
-
-                    </div>
-
-
-                    <a href="https://github.com/SekharNaiyudu/keyvenom"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       class="project-link">
-
-                        View Project →
-
-                    </a>
-
-
-                </div>
-
-            </article>
-
-
-        </div>
-
-    </div>
-
-</section>
-
-
-
-<!-- =========================================================
-     CERTIFICATES
-========================================================= -->
-
-<section id="certificates"
-         class="section certificates-section">
-
-    <div class="container">
-
-
-        <div class="section-heading">
-
-            <span class="section-number">
-                05
-            </span>
-
-
-            <div>
-
-                <span class="section-label">
-                    CREDENTIALS
-                </span>
-
-
-                <h2>
-
-                    Professional
-
-                    <strong>
-                        Certificates
-                    </strong>
-
-                </h2>
-
-            </div>
-
-        </div>
-
-
-
-        <div class="certificates-grid">
-
-
-            <article class="certificate-card cyber-card">
-
-
-                <span class="certificate-id">
-                    CERT_01
-                </span>
-
-
-                <div class="certificate-icon">
-                    CRTOM
-                </div>
-
-
-                <h3>
-                    Certified Red Team Operations Management
-                </h3>
-
-
-                <p>
-                    CRTOM
-                </p>
-
-
-            </article>
-
-
-
-            <article class="certificate-card cyber-card">
-
-
-                <span class="certificate-id">
-                    CERT_02
-                </span>
-
-
-                <div class="certificate-icon">
-                    FORAGE
-                </div>
-
-
-                <h3>
-                    Cybersecurity Analyst Job Simulation
-                </h3>
-
-
-                <p>
-                    Forage
-                </p>
-
-
-            </article>
-
-
-
-            <article class="certificate-card cyber-card">
-
-
-                <span class="certificate-id">
-                    CERT_03
-                </span>
-
-
-                <div class="certificate-icon">
-                    CNSP
-                </div>
-
-
-                <h3>
-                    Network Security Practitioner
-                </h3>
-
-
-                <p>
-                    CNSP
-                </p>
-
-
-            </article>
-
-
-
-            <article class="certificate-card cyber-card">
-
-
-                <span class="certificate-id">
-                    CERT_04
-                </span>
-
-
-                <div class="certificate-icon">
-                    CEH
-                </div>
-
-
-                <h3>
-                    Certified Ethical Hacker
-                </h3>
-
-
-                <p>
-                    SynthoQuest Pvt. Ltd.
-                </p>
-
-
-            </article>
-
-
-        </div>
-
-    </div>
-
-</section>
-
-
-
-<!-- =========================================================
-     EDUCATION
-========================================================= -->
-
-<section id="education"
-         class="section education-section">
-
-    <div class="container">
-
-
-        <div class="section-heading">
-
-            <span class="section-number">
-                06
-            </span>
-
-
-            <div>
-
-                <span class="section-label">
-                    ACADEMICS
-                </span>
-
-
-                <h2>
-
-                    My
-
-                    <strong>
-                        Education
-                    </strong>
-
-                </h2>
-
-            </div>
-
-        </div>
-
-
-
-        <div class="education-card cyber-card">
-
-
-            <div class="education-icon">
-                B.SC
-            </div>
-
-
-            <div class="education-content">
-
-
-                <span class="education-date">
-                    2022 – 2025
-                </span>
-
-
-                <h3>
-                    B.Sc. in Computer Science
-                </h3>
-
-
-                <p>
-                    Hindu College, Guntur
-                </p>
-
-
-            </div>
-
-
-        </div>
-
-    </div>
-
-</section>
-
-
-
-<!-- =========================================================
-     SECURITY DOMAINS
-========================================================= -->
-
-<section class="section knowledge-section">
-
-    <div class="container">
-
-
-        <div class="section-heading">
-
-
-            <span class="section-number">
-                07
-            </span>
-
-
-            <div>
-
-
-                <span class="section-label">
-                    KNOWLEDGE BASE
-                </span>
-
-
-                <h2>
-
-                    Security
-
-                    <strong>
-                        Domains
-                    </strong>
-
-                </h2>
-
-
-            </div>
-
-
-        </div>
-
-
-
-        <div class="knowledge-grid">
-
-
-            <!-- DOMAIN 01 -->
-
-            <div class="knowledge-item cyber-card">
-
-
-                <span>
-                    01
-                </span>
-
-
-                <h3>
-                    Web Security
-                </h3>
-
-
-                <p>
-
-                    Protects web applications from common security threats.
-                    Covers OWASP risks, authentication, input validation,
-                    and secure application testing.
-
-                </p>
-
-
-            </div>
-
-
-
-            <!-- DOMAIN 02 -->
-
-            <div class="knowledge-item cyber-card">
-
-
-                <span>
-                    02
-                </span>
-
-
-                <h3>
-                    Network Security
-                </h3>
-
-
-                <p>
-
-                    Focuses on protecting networks, systems, and communication.
-                    Includes network monitoring, protocols, firewalls,
-                    IDS/IPS, and traffic analysis.
-
-                </p>
-
-
-            </div>
-
-
-
-            <!-- DOMAIN 03 -->
-
-            <div class="knowledge-item cyber-card">
-
-
-                <span>
-                    03
-                </span>
-
-
-                <h3>
-                    Penetration Testing
-                </h3>
-
-
-                <p>
-
-                    Simulates controlled attacks to identify security weaknesses.
-                    Includes reconnaissance, scanning, exploitation,
-                    and security validation.
-
-                </p>
-
-
-            </div>
-
-
-
-            <!-- DOMAIN 04 -->
-
-            <div class="knowledge-item cyber-card">
-
-
-                <span>
-                    04
-                </span>
-
-
-                <h3>
-                    Vulnerability Assessment
-                </h3>
-
-
-                <p>
-
-                    Identifies and analyzes security weaknesses in systems.
-                    Covers vulnerability scanning, risk identification,
-                    validation, and security reporting.
-
-                </p>
-
-
-            </div>
-
-
-
-            <!-- DOMAIN 05 -->
-
-            <div class="knowledge-item cyber-card">
-
-
-                <span>
-                    05
-                </span>
-
-
-                <h3>
-                    Red Teaming
-                </h3>
-
-
-                <p>
-
-                    Uses controlled attack simulations to evaluate security.
-                    Focuses on adversary techniques, attack paths,
-                    detection gaps, and defensive improvement.
-
-                </p>
-
-
-            </div>
-
-
-
-            <!-- DOMAIN 06 -->
-
-            <div class="knowledge-item cyber-card">
-
-
-                <span>
-                    06
-                </span>
-
-
-                <h3>
-                    OSINT
-                </h3>
-
-
-                <p>
-
-                    Collects and analyzes publicly available information.
-                    Helps identify digital footprints, exposed assets,
-                    domains, accounts, and relevant security intelligence.
-
-                </p>
-
-
-            </div>
-
-
-
-            <!-- DOMAIN 07 -->
-
-            <div class="knowledge-item cyber-card">
-
-
-                <span>
-                    07
-                </span>
-
-
-                <h3>
-                    Malware Analysis
-                </h3>
-
-
-                <p>
-
-                    Studies malicious software to understand its behavior.
-                    Covers static and dynamic analysis, indicators,
-                    execution patterns, and potential security impact.
-
-                </p>
-
-
-            </div>
-
-
-
-            <!-- DOMAIN 08 -->
-
-            <div class="knowledge-item cyber-card">
-
-
-                <span>
-                    08
-                </span>
-
-
-                <h3>
-                    Steganography
-                </h3>
-
-
-                <p>
-
-                    Focuses on hiding information inside digital media.
-                    Includes image-based data hiding, extraction,
-                    analysis, and security awareness.
-
-                </p>
-
-
-            </div>
-
-
-        </div>
-
-    </div>
-
-</section>
-
-
-
-<!-- =========================================================
-     WORKSHOPS & MENTORING
-========================================================= -->
-
-<section class="section mentoring-section">
-
-    <div class="container">
-
-        <!-- SECTION HEADING -->
-        <div class="section-heading">
-
-            <span class="section-number">
-                08
-            </span>
-
-            <div>
-
-                <span class="section-label">
-                    KNOWLEDGE SHARING
-                </span>
-
-                <h2>
-                    Workshops &
-                    <strong>Mentoring</strong>
-                </h2>
-
-            </div>
-
-        </div>
-
-
-        <!-- MAIN MENTORING LAYOUT -->
-        <div class="mentoring-layout">
-
-
-            <!-- =========================
-                 LEFT CONTENT
-            ========================== -->
-
-            <div class="mentoring-left">
-
-
-                <!-- DESCRIPTION -->
-                <div class="mentoring-text">
-
-                    <h3>
-                        Cybersecurity Training & Awareness
-                    </h3>
-
-                    <p>
-                        Conduct cybersecurity training sessions on ethical
-                        hacking, VAPT, and security fundamentals.
-                    </p>
-
-                    <p>
-                        Guide students through practical exercises,
-                        cybersecurity projects, labs, and technical challenges.
-                    </p>
-
-                    <p>
-                        Conduct workshops and cybersecurity awareness sessions
-                        and prepare simple learning materials and practical
-                        exercises.
-                    </p>
-
-                </div>
-
-
-                <!-- TERMINAL -->
-                <div class="mentor-terminal cyber-card">
-
-                    <div class="terminal-header">
-
-                        <div class="terminal-buttons">
-
-                            <span></span>
-                            <span></span>
-                            <span></span>
-
-                        </div>
-
-                        <span class="terminal-title">
-                            training_console
-                        </span>
-
-                    </div>
-
-
-                    <div class="terminal-body">
-
-                        <span class="terminal-command">
-                            ./start_training.sh
-                        </span>
-
-                        <span>
-                            [✓] Ethical Hacking
-                        </span>
-
-                        <span>
-                            [✓] VAPT
-                        </span>
-
-                        <span>
-                            [✓] Security Fundamentals
-                        </span>
-
-                        <span>
-                            [✓] Practical Labs
-                        </span>
-
-                        <span>
-                            [✓] Cybersecurity Awareness
-                        </span>
-
-                        <span class="terminal-info">
-                            [INFO] Building the next generation of
-                            cybersecurity professionals...
-                        </span>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-
-
-            <!-- =========================
-                 RIGHT IMAGE COLLAGE
-            ========================== -->
-
-            <div class="mentoring-gallery">
-
-
-                <!-- IMAGE 01 -->
-                <div class="mentor-image image-one">
-
-                    <img
-                        src="{{ url_for('static', filename='images/workshops/workshop-1.jpeg') }}"
-                        alt="Cybersecurity Training Session"
-                    >
-
-                    <div class="image-overlay"></div>
-
-                    <span class="image-tag">
-                    </span>
-
-                </div>
-
-
-
-                <!-- IMAGE 02 -->
-                <div class="mentor-image image-two">
-
-                    <img
-                        src="{{ url_for('static', filename='images/workshops/workshop-2.jpeg') }}"
-                        alt="Cybersecurity Hands-on Lab"
-                    >
-
-                    <div class="image-overlay"></div>
-
-                    <span class="image-tag">
-                       
-                    </span>
-
-                </div>
-
-
-
-                <!-- IMAGE 03 -->
-                <div class="mentor-image image-three">
-
-                    <img
-                        src="{{ url_for('static', filename='images/workshops/workshop-3.jpeg') }}"
-                        alt="Student Mentoring Session"
-                    >
-
-                    <div class="image-overlay"></div>
-
-                    <span class="image-tag">
-                        
-                    </span>
-
-                </div>
-
-
-
-                <!-- IMAGE 04 -->
-                <div class="mentor-image image-four">
-
-                    <img
-                        src="{{ url_for('static', filename='images/workshops/workshop-4.jpeg') }}"
-                        alt="Cybersecurity Awareness Session"
-                    >
-
-                    <div class="image-overlay"></div>
-
-                    <span class="image-tag">
-                        
-                    </span>
-
-                </div>
-
-
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-
+<section id="projects" class="featured-film" aria-labelledby="fp-title"><div class="fp-shell">
+<div class="fp-kicker"><span>05 / FEATURED PROJECTS</span><span>CONCEPT · CODE · EXECUTION</span></div>
+<header class="fp-heading"><h2 id="fp-title" aria-label="Featured projects"><span class="fp-ink">Featured <strong>projects.</strong></span><span class="fp-edge" aria-hidden="true">Featured <strong>projects.</strong></span></h2><p>Ideas made practical.<br> Selected work.</p></header>
+<div class="fp-showcase"><article class="fp-panel fp-active" id="fp-panel-0" aria-labelledby="fp-tab-0">
+ <div class="fp-info"><div class="fp-meta"><span>CYBERSECURITY PLATFORM</span><span>PROJECT / 01</span></div><h3>WAR-ROOM<b>.</b></h3><p>Built a platform to manage cybersecurity workshops and hackathons in one place. It handles student registration, challenges, toolkit sharing, answer submission, scoring, and leaderboards.</p><div class="fp-stack" aria-label="Technology stack"><span>FastAPI</span><span>Python</span><span>SQLite</span><span>HTML</span><span>CSS</span><span>JavaScript</span></div><a class="fp-link" href="https://github.com/SekharNaiyudu/WAR-ROOM" target="_blank" rel="noopener noreferrer">View project on GitHub <span aria-hidden="true">↗</span></a></div>
+ <div class="fp-visual" aria-hidden="true"><div class="fp-visual-top"><span>PROJECT CONCEPT / 01</span><span>✦</span></div><svg class="fp-diagram" viewBox="0 0 440 220" fill="none"><g stroke="#643024" stroke-width="1"><circle cx="220" cy="110" r="85" stroke-dasharray="3 8"/><circle cx="220" cy="110" r="66"/><path d="M12 110H124L143 88H153 M287 132H297L316 110H428 M220 0V24 M220 196V220"/><path d="M31 30H70V59 M409 30H370V59 M31 190H70V161 M409 190H370V161"/></g><g class="fp-orbit" stroke="#f14a2d" stroke-width="2"><path d="M220 25A85 85 0 0 1 305 110"/><circle cx="305" cy="110" r="3" fill="#ffb08b"/></g><circle cx="220" cy="110" r="56" fill="#1b0e0b" stroke="#8b3627"/><g class="fp-icon" transform="translate(220 110) scale(.83)" stroke="#ff805b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M-49-34H49V34H-49Z M-49-14H49 M-17-14V34 M-6 0H35 M-6 12H22"/><path d="M-39 21L-31 13L-24 19"/></g><g fill="#ff805b"><circle cx="124" cy="110" r="2.5"/><circle cx="316" cy="110" r="2.5"/></g><path class="fp-signal" d="M12 110H124L143 88H153 M287 132H297L316 110H428" stroke="#ffad82" stroke-width="2" stroke-dasharray="12 250"/></svg><div class="fp-steps"><div><span>01</span><b>Registration</b></div><div><span>02</span><b>Challenges</b></div><div><span>03</span><b>Scoring</b></div></div></div>
+ </article><article class="fp-panel" id="fp-panel-1" aria-labelledby="fp-tab-1">
+ <div class="fp-info"><div class="fp-meta"><span>AI + CYBERSECURITY</span><span>PROJECT / 02</span></div><h3>CommandGPT<b>.</b></h3><p>Built an AI-based assistant that helps users understand and generate Linux and cybersecurity commands, making command-line tasks easier to learn during cybersecurity practice.</p><div class="fp-stack" aria-label="Technology stack"><span>AI</span><span>Linux</span><span>Cybersecurity</span></div><a class="fp-link" href="https://github.com/SekharNaiyudu/CommandGPT" target="_blank" rel="noopener noreferrer">View project on GitHub <span aria-hidden="true">↗</span></a></div>
+ <div class="fp-visual" aria-hidden="true"><div class="fp-visual-top"><span>PROJECT CONCEPT / 02</span><span>✦</span></div><svg class="fp-diagram" viewBox="0 0 440 220" fill="none"><g stroke="#643024" stroke-width="1"><circle cx="220" cy="110" r="85" stroke-dasharray="3 8"/><circle cx="220" cy="110" r="66"/><path d="M12 110H124L143 88H153 M287 132H297L316 110H428 M220 0V24 M220 196V220"/><path d="M31 30H70V59 M409 30H370V59 M31 190H70V161 M409 190H370V161"/></g><g class="fp-orbit" stroke="#f14a2d" stroke-width="2"><path d="M220 25A85 85 0 0 1 305 110"/><circle cx="305" cy="110" r="3" fill="#ffb08b"/></g><circle cx="220" cy="110" r="56" fill="#1b0e0b" stroke="#8b3627"/><g class="fp-icon" transform="translate(220 110) scale(.83)" stroke="#ff805b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M-49-29H49V29H-49Z M-36-7L-25 3L-36 13 M-15 14H15 M-37-19H37"/><path d="M26-5L30 3L38 7L30 11L26 19L22 11L14 7L22 3Z"/></g><g fill="#ff805b"><circle cx="124" cy="110" r="2.5"/><circle cx="316" cy="110" r="2.5"/></g><path class="fp-signal" d="M12 110H124L143 88H153 M287 132H297L316 110H428" stroke="#ffad82" stroke-width="2" stroke-dasharray="12 250"/></svg><div class="fp-steps"><div><span>01</span><b>User prompt</b></div><div><span>02</span><b>AI assistant</b></div><div><span>03</span><b>Commands</b></div></div></div>
+ </article><article class="fp-panel" id="fp-panel-2" aria-labelledby="fp-tab-2">
+ <div class="fp-info"><div class="fp-meta"><span>SECURITY TOOL</span><span>PROJECT / 03</span></div><h3>PhishSnare<b>.</b></h3><p>Built a command-line tool to check URLs for common phishing indicators such as suspicious keywords, IP-based URLs, and URL patterns.</p><div class="fp-stack" aria-label="Technology stack"><span>Python</span><span>CLI</span><span>Security</span></div><a class="fp-link" href="https://github.com/SekharNaiyudu/phishsnare-cli" target="_blank" rel="noopener noreferrer">View project on GitHub <span aria-hidden="true">↗</span></a></div>
+ <div class="fp-visual" aria-hidden="true"><div class="fp-visual-top"><span>PROJECT CONCEPT / 03</span><span>✦</span></div><svg class="fp-diagram" viewBox="0 0 440 220" fill="none"><g stroke="#643024" stroke-width="1"><circle cx="220" cy="110" r="85" stroke-dasharray="3 8"/><circle cx="220" cy="110" r="66"/><path d="M12 110H124L143 88H153 M287 132H297L316 110H428 M220 0V24 M220 196V220"/><path d="M31 30H70V59 M409 30H370V59 M31 190H70V161 M409 190H370V161"/></g><g class="fp-orbit" stroke="#f14a2d" stroke-width="2"><path d="M220 25A85 85 0 0 1 305 110"/><circle cx="305" cy="110" r="3" fill="#ffb08b"/></g><circle cx="220" cy="110" r="56" fill="#1b0e0b" stroke="#8b3627"/><g class="fp-icon" transform="translate(220 110) scale(.83)" stroke="#ff805b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="-9" cy="-7" r="29"/><path d="M12 14L43 44 M-27-7H9 M-9-25V11 M-22-20L4 6 M4-20L-22 6"/></g><g fill="#ff805b"><circle cx="124" cy="110" r="2.5"/><circle cx="316" cy="110" r="2.5"/></g><path class="fp-signal" d="M12 110H124L143 88H153 M287 132H297L316 110H428" stroke="#ffad82" stroke-width="2" stroke-dasharray="12 250"/></svg><div class="fp-steps"><div><span>01</span><b>URL input</b></div><div><span>02</span><b>Pattern check</b></div><div><span>03</span><b>Indicators</b></div></div></div>
+ </article><article class="fp-panel" id="fp-panel-3" aria-labelledby="fp-tab-3">
+ <div class="fp-info"><div class="fp-meta"><span>STEGANOGRAPHY</span><span>PROJECT / 04</span></div><h3>StegCloak<b>.</b></h3><p>Built a tool to hide and extract messages inside image files using the LSB technique with password protection for hidden data.</p><div class="fp-stack" aria-label="Technology stack"><span>Python</span><span>LSB</span><span>Steganography</span></div><a class="fp-link" href="https://github.com/SekharNaiyudu/stegcloak" target="_blank" rel="noopener noreferrer">View project on GitHub <span aria-hidden="true">↗</span></a></div>
+ <div class="fp-visual" aria-hidden="true"><div class="fp-visual-top"><span>PROJECT CONCEPT / 04</span><span>✦</span></div><svg class="fp-diagram" viewBox="0 0 440 220" fill="none"><g stroke="#643024" stroke-width="1"><circle cx="220" cy="110" r="85" stroke-dasharray="3 8"/><circle cx="220" cy="110" r="66"/><path d="M12 110H124L143 88H153 M287 132H297L316 110H428 M220 0V24 M220 196V220"/><path d="M31 30H70V59 M409 30H370V59 M31 190H70V161 M409 190H370V161"/></g><g class="fp-orbit" stroke="#f14a2d" stroke-width="2"><path d="M220 25A85 85 0 0 1 305 110"/><circle cx="305" cy="110" r="3" fill="#ffb08b"/></g><circle cx="220" cy="110" r="56" fill="#1b0e0b" stroke="#8b3627"/><g class="fp-icon" transform="translate(220 110) scale(.83)" stroke="#ff805b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M-48-34H48V34H-48Z M-48 19L-19-7L0 8L15-4L48 23"/><circle cx="22" cy="-17" r="7"/><path d="M-35 44H35"/></g><g fill="#ff805b"><circle cx="124" cy="110" r="2.5"/><circle cx="316" cy="110" r="2.5"/></g><path class="fp-signal" d="M12 110H124L143 88H153 M287 132H297L316 110H428" stroke="#ffad82" stroke-width="2" stroke-dasharray="12 250"/></svg><div class="fp-steps"><div><span>01</span><b>Image + text</b></div><div><span>02</span><b>LSB encoding</b></div><div><span>03</span><b>Hidden data</b></div></div></div>
+ </article><article class="fp-panel" id="fp-panel-4" aria-labelledby="fp-tab-4">
+ <div class="fp-info"><div class="fp-meta"><span>WEB APPLICATION</span><span>PROJECT / 05</span></div><h3>SynthoQuest Certificate Generator<b>.</b></h3><p>Built a web-based tool to generate certificates using predefined templates and student details. Automated certificate numbering and generation.</p><div class="fp-stack" aria-label="Technology stack"><span>Python</span><span>Flask</span></div><a class="fp-link" href="https://github.com/SekharNaiyudu/synthoquest-certificate-generator" target="_blank" rel="noopener noreferrer">View project on GitHub <span aria-hidden="true">↗</span></a></div>
+ <div class="fp-visual" aria-hidden="true"><div class="fp-visual-top"><span>PROJECT CONCEPT / 05</span><span>✦</span></div><svg class="fp-diagram" viewBox="0 0 440 220" fill="none"><g stroke="#643024" stroke-width="1"><circle cx="220" cy="110" r="85" stroke-dasharray="3 8"/><circle cx="220" cy="110" r="66"/><path d="M12 110H124L143 88H153 M287 132H297L316 110H428 M220 0V24 M220 196V220"/><path d="M31 30H70V59 M409 30H370V59 M31 190H70V161 M409 190H370V161"/></g><g class="fp-orbit" stroke="#f14a2d" stroke-width="2"><path d="M220 25A85 85 0 0 1 305 110"/><circle cx="305" cy="110" r="3" fill="#ffb08b"/></g><circle cx="220" cy="110" r="56" fill="#1b0e0b" stroke="#8b3627"/><g class="fp-icon" transform="translate(220 110) scale(.83)" stroke="#ff805b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M-49-34H49V34H-49Z M-34-18H34 M-34-5H15 M-34 7H4"/><circle cx="26" cy="14" r="12"/><path d="M20 25L17 42L26 36L35 42L32 25"/></g><g fill="#ff805b"><circle cx="124" cy="110" r="2.5"/><circle cx="316" cy="110" r="2.5"/></g><path class="fp-signal" d="M12 110H124L143 88H153 M287 132H297L316 110H428" stroke="#ffad82" stroke-width="2" stroke-dasharray="12 250"/></svg><div class="fp-steps"><div><span>01</span><b>Student data</b></div><div><span>02</span><b>Template</b></div><div><span>03</span><b>Certificate</b></div></div></div>
+ </article><article class="fp-panel" id="fp-panel-5" aria-labelledby="fp-tab-5">
+ <div class="fp-info"><div class="fp-meta"><span>SECURITY TESTING</span><span>PROJECT / 06</span></div><h3>KeyVenom<b>.</b></h3><p>Built a security testing tool that automates parts of the payload generation and testing process using Metasploit in controlled lab environments.</p><div class="fp-stack" aria-label="Technology stack"><span>Shell</span><span>Metasploit</span><span>Security Testing</span></div><a class="fp-link" href="https://github.com/SekharNaiyudu/keyvenom" target="_blank" rel="noopener noreferrer">View project on GitHub <span aria-hidden="true">↗</span></a></div>
+ <div class="fp-visual" aria-hidden="true"><div class="fp-visual-top"><span>PROJECT CONCEPT / 06</span><span>✦</span></div><svg class="fp-diagram" viewBox="0 0 440 220" fill="none"><g stroke="#643024" stroke-width="1"><circle cx="220" cy="110" r="85" stroke-dasharray="3 8"/><circle cx="220" cy="110" r="66"/><path d="M12 110H124L143 88H153 M287 132H297L316 110H428 M220 0V24 M220 196V220"/><path d="M31 30H70V59 M409 30H370V59 M31 190H70V161 M409 190H370V161"/></g><g class="fp-orbit" stroke="#f14a2d" stroke-width="2"><path d="M220 25A85 85 0 0 1 305 110"/><circle cx="305" cy="110" r="3" fill="#ffb08b"/></g><circle cx="220" cy="110" r="56" fill="#1b0e0b" stroke="#8b3627"/><g class="fp-icon" transform="translate(220 110) scale(.83)" stroke="#ff805b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M0-44L40-27V0C40 23 18 38 0 46C-18 38-40 23-40 0V-27Z M-15 0L-3 12L19-14"/></g><g fill="#ff805b"><circle cx="124" cy="110" r="2.5"/><circle cx="316" cy="110" r="2.5"/></g><path class="fp-signal" d="M12 110H124L143 88H153 M287 132H297L316 110H428" stroke="#ffad82" stroke-width="2" stroke-dasharray="12 250"/></svg><div class="fp-steps"><div><span>01</span><b>Lab setup</b></div><div><span>02</span><b>Test workflow</b></div><div><span>03</span><b>Results</b></div></div></div>
+ </article></div>
+<div class="fp-index"><div class="fp-index-head"><span>PROJECT INDEX / SELECT TO EXPLORE</span><span class="fp-position" aria-live="polite">01 / 06</span></div><div class="fp-tabs" aria-label="Featured projects"><button type="button" class="fp-tab" id="fp-tab-0" aria-controls="fp-panel-0" style="--fp-i:0"><span>01</span><b>WAR-ROOM</b><i aria-hidden="true">↗</i></button><button type="button" class="fp-tab" id="fp-tab-1" aria-controls="fp-panel-1" style="--fp-i:1"><span>02</span><b>CommandGPT</b><i aria-hidden="true">↗</i></button><button type="button" class="fp-tab" id="fp-tab-2" aria-controls="fp-panel-2" style="--fp-i:2"><span>03</span><b>PhishSnare</b><i aria-hidden="true">↗</i></button><button type="button" class="fp-tab" id="fp-tab-3" aria-controls="fp-panel-3" style="--fp-i:3"><span>04</span><b>StegCloak</b><i aria-hidden="true">↗</i></button><button type="button" class="fp-tab" id="fp-tab-4" aria-controls="fp-panel-4" style="--fp-i:4"><span>05</span><b>Certificate Generator</b><i aria-hidden="true">↗</i></button><button type="button" class="fp-tab" id="fp-tab-5" aria-controls="fp-panel-5" style="--fp-i:5"><span>06</span><b>KeyVenom</b><i aria-hidden="true">↗</i></button></div></div>
+<div class="fp-footer"><span>05 / SELECTED WORK</span><a href="#mentoring">EXPLORE WORKSHOPS <b aria-hidden="true">↓</b></a></div>
+</div></section>
+
+
+
+<!-- CHAPTER 06 / WORKSHOPS & MENTORING -->
+<section id="mentoring" class="workshop-film" aria-labelledby="wm-title">
+<div class="wm-shell">
+<div class="wm-kicker"><span>06 / WORKSHOPS &amp; MENTORING</span><span>TRAINING · PRACTICE · GUIDANCE</span></div>
+<header class="wm-heading"><h2 id="wm-title"><span class="wm-ink">Beyond the <strong>classroom.</strong></span><span class="wm-edge" aria-hidden="true">Beyond the <strong>classroom.</strong></span></h2><p>Turning knowledge into <br>hands-on experience.</p></header>
+<div class="wm-body">
+<div class="wm-story"><div class="wm-label"><span class="wm-dot"></span> KNOWLEDGE IN ACTION</div><h3>Learn. <br>Practice. <br><strong>Grow.</strong></h3><p>Helping aspiring cybersecurity professionals develop practical skills through training, workshops and guided technical challenges.</p>
+<ol class="wm-topics"><li style="--wm-i:0"><span>01</span><div><b>Cybersecurity training</b><small>Ethical hacking, VAPT &amp; security fundamentals.</small></div></li><li style="--wm-i:1"><span>02</span><div><b>Practical mentoring</b><small>Student projects, hands-on labs &amp; technical challenges.</small></div></li><li style="--wm-i:2"><span>03</span><div><b>Workshops &amp; awareness</b><small>Learning materials, exercises &amp; security awareness.</small></div></li></ol></div>
+<div class="wm-gallery"><div class="wm-gallery-head"><span>WORKSHOP GALLERY / ORIGINAL PHOTOS</span><span class="wm-counter" aria-live="polite">01 / 04</span></div><div class="wm-screen"><figure class="wm-frame wm-active" id="wm-frame-1"><img src="{{ url_for('static', filename='images/workshops/workshop-1.jpeg') }}" alt="Cybersecurity training session" width="1280" height="852" loading="lazy" decoding="async"><figcaption><span>FIELD NOTES / 01</span><b>Training session</b></figcaption></figure><figure class="wm-frame" id="wm-frame-2"><img src="{{ url_for('static', filename='images/workshops/workshop-2.jpeg') }}" alt="Cybersecurity hands-on lab" width="1280" height="852" loading="lazy" decoding="async"><figcaption><span>FIELD NOTES / 02</span><b>Hands-on learning</b></figcaption></figure><figure class="wm-frame" id="wm-frame-3"><img src="{{ url_for('static', filename='images/workshops/workshop-3.jpeg') }}" alt="Student mentoring session" width="1280" height="852" loading="lazy" decoding="async"><figcaption><span>FIELD NOTES / 03</span><b>Student mentoring</b></figcaption></figure><figure class="wm-frame" id="wm-frame-4"><img src="{{ url_for('static', filename='images/workshops/workshop-4.jpeg') }}" alt="Cybersecurity awareness session" width="1280" height="852" loading="lazy" decoding="async"><figcaption><span>FIELD NOTES / 04</span><b>Security awareness</b></figcaption></figure></div><div class="wm-strip" aria-label="Workshop photo selection"><button type="button" class="wm-thumb" aria-controls="wm-frame-1" aria-label="Show training session" aria-pressed="true" style="--wm-i:0"><img src="{{ url_for('static', filename='images/workshops/workshop-1.jpeg') }}" alt="" width="1280" height="852" loading="lazy"><span>01</span></button><button type="button" class="wm-thumb" aria-controls="wm-frame-2" aria-label="Show hands-on learning" aria-pressed="false" style="--wm-i:1"><img src="{{ url_for('static', filename='images/workshops/workshop-2.jpeg') }}" alt="" width="1280" height="852" loading="lazy"><span>02</span></button><button type="button" class="wm-thumb" aria-controls="wm-frame-3" aria-label="Show student mentoring" aria-pressed="false" style="--wm-i:2"><img src="{{ url_for('static', filename='images/workshops/workshop-3.jpeg') }}" alt="" width="1280" height="852" loading="lazy"><span>03</span></button><button type="button" class="wm-thumb" aria-controls="wm-frame-4" aria-label="Show security awareness" aria-pressed="false" style="--wm-i:3"><img src="{{ url_for('static', filename='images/workshops/workshop-4.jpeg') }}" alt="" width="1280" height="852" loading="lazy"><span>04</span></button></div></div>
+</div><div class="wm-footer"><span>06 / KNOWLEDGE SHARING</span><a href="#contact">LET'S CONNECT <b aria-hidden="true">↓</b></a></div></div></section>
 
 <!-- =========================================================
      CONTACT
 ========================================================= -->
 
-<section id="contact"
-         class="section contact-section">
-
-    <div class="container">
-
-
-        <div class="section-heading">
-
-
-            <span class="section-number">
-                09
-            </span>
-
-
-            <div>
-
-
-                <span class="section-label">
-                    CONNECTION
-                </span>
-
-
-                <h2>
-
-                    Let's
-
-                    <strong>
-                        Connect
-                    </strong>
-
-                </h2>
-
-
-            </div>
-
-
-        </div>
-
-
-
-        <div class="contact-grid">
-
-
-
-            <div class="contact-info">
-
-
-                <h3>
-                    Have a project or opportunity?
-                </h3>
-
-
-                <p>
-
-                    I'm interested in cybersecurity opportunities,
-                    collaborations, technical projects, and learning
-                    experiences.
-
-                </p>
-
-
-
-                <div class="contact-item">
-
-
-                    <span class="contact-icon">
-                        TEL
-                    </span>
-
-
-                    <div>
-
-                        <small>
-                            Phone
-                        </small>
-
-
-                        <a href="tel:+918074178300">
-
-                            +91 8074178300
-
-                        </a>
-
-                    </div>
-
-
-                </div>
-
-
-
-                <div class="contact-item">
-
-
-                    <span class="contact-icon">
-                        @
-                    </span>
-
-
-                    <div>
-
-                        <small>
-                            Email
-                        </small>
-
-
-                        <a href="mailto:sekharnaiyudu@gmail.com">
-
-                            sekharnaiyudu@gmail.com
-
-                        </a>
-
-                    </div>
-
-
-                </div>
-
-
-
-                <div class="contact-item">
-
-
-                    <span class="contact-icon">
-                        LOC
-                    </span>
-
-
-                    <div>
-
-                        <small>
-                            Location
-                        </small>
-
-
-                        <span>
-                            Guntur, Andhra Pradesh
-                        </span>
-
-                    </div>
-
-
-                </div>
-
-
-
-                <div class="contact-item">
-
-
-                    <span class="contact-icon">
-                        IN
-                    </span>
-
-
-                    <div>
-
-                        <small>
-                            LinkedIn
-                        </small>
-
-
-                        <a href="https://www.linkedin.com/in/jakka-sekharbabu/"
-                           target="_blank"
-                           rel="noopener noreferrer">
-
-                            linkedin.com/in/jakka-sekharbabu
-
-                        </a>
-
-                    </div>
-
-
-                </div>
-
-
-
-                <div class="contact-item">
-
-
-                    <span class="contact-icon">
-                        GH
-                    </span>
-
-
-                    <div>
-
-                        <small>
-                            GitHub
-                        </small>
-
-
-                        <a href="https://github.com/SekharNaiyudu"
-                           target="_blank"
-                           rel="noopener noreferrer">
-
-                            github.com/SekharNaiyudu
-
-                        </a>
-
-                    </div>
-
-
-                </div>
-
-
-            </div>
-
-
-
-            <div class="contact-terminal cyber-card">
-
-
-                <div class="terminal-header">
-
-
-                    <div class="terminal-buttons">
-
-                        <span></span>
-
-                        <span></span>
-
-                        <span></span>
-
-                    </div>
-
-
-                    <span class="terminal-title">
-                        secure_connection
-                    </span>
-
-
-                </div>
-
-
-
-                <div class="terminal-body">
-
-
-                    <p>
-
-                        <span class="terminal-red">
-                            visitor@portfolio
-                        </span>:~$ connect
-
-                    </p>
-
-
-                    <p class="terminal-output">
-                        Establishing secure connection...
-                    </p>
-
-
-                    <p class="terminal-output">
-                        Connection established.
-                    </p>
-
-
-                    <p>
-
-                        <span class="terminal-red">
-                            visitor@portfolio
-                        </span>:~$
-
-                        echo "Let's build something secure."
-
-                    </p>
-
-
-                    <p class="terminal-success">
-                        Let's build something secure.
-                    </p>
-
-
-                </div>
-
-
-            </div>
-
-
-        </div>
-
+<section id="contact" class="connection-film" aria-labelledby="cf-title">
+<div class="cf-shell">
+  <div class="cf-kicker"><span>07 / CONTACT</span><span>COLLABORATION · OPPORTUNITIES · CONNECTION</span></div>
+  <div class="cf-heading">
+    <h2 id="cf-title"><span class="cf-ink">Let's <strong>connect.</strong></span><span class="cf-edge" aria-hidden="true">Let's <strong>connect.</strong></span></h2>
+    <p>Great work begins<br> with a conversation.</p>
+  </div>
+  <div class="cf-body">
+    <div class="cf-intro">
+      <div class="cf-label"><span class="cf-dot" aria-hidden="true"></span> START A CONVERSATION</div>
+      <h3><span>Let's build</span><span>something <strong>secure.</strong></span></h3>
+      <p class="cf-description">Open to cybersecurity opportunities, collaborations and technical projects. Have an idea? Let's turn it into something meaningful.</p>
+      <a class="cf-email" href="mailto:sekharnaiyudu@gmail.com"><span><small>EMAIL ME</small><b>sekharnaiyudu@gmail.com</b></span><span class="cf-arrow" aria-hidden="true">↗</span></a>
+      <a class="cf-resume" href="{{ url_for('static', filename='assets/resume.pdf') }}" download>Download resume <span aria-hidden="true">↓</span></a>
     </div>
-
+    <div class="cf-directory">
+      <div class="cf-directory-head"><span>FIND ME / 01 — 04</span><span>CONTACT CHANNELS</span></div>
+      <a class="cf-channel" style="--cf-i:0" href="tel:+918074178300"><span class="cf-number">01</span><span class="cf-channel-copy"><small>PHONE</small><b>+91 8074178300</b></span><span class="cf-arrow" aria-hidden="true">↗</span></a>
+      <a class="cf-channel" style="--cf-i:1" href="https://www.linkedin.com/in/jakka-sekharbabu/" target="_blank" rel="noopener noreferrer"><span class="cf-number">02</span><span class="cf-channel-copy"><small>LINKEDIN</small><b>Jakka Sekhar Babu</b></span><span class="cf-arrow" aria-hidden="true">↗</span></a>
+      <a class="cf-channel" style="--cf-i:2" href="https://github.com/SekharNaiyudu" target="_blank" rel="noopener noreferrer"><span class="cf-number">03</span><span class="cf-channel-copy"><small>GITHUB</small><b>SekharNaiyudu</b></span><span class="cf-arrow" aria-hidden="true">↗</span></a>
+      <div class="cf-channel cf-location" style="--cf-i:3"><span class="cf-number">04</span><span class="cf-channel-copy"><small>BASED IN</small><b>Guntur, Andhra Pradesh</b></span><span class="cf-arrow" aria-hidden="true">✦</span></div>
+      <div class="cf-signal" aria-hidden="true"><svg viewBox="0 0 520 28" preserveAspectRatio="none"><path d="M0 21 H90 L110 8 H182 L202 21 H300 L321 8 H420 L440 21 H520" fill="none" stroke="#633427" stroke-width="1"/><path class="cf-pulse" d="M0 21 H90 L110 8 H182 L202 21 H300 L321 8 H420 L440 21 H520" fill="none" stroke="#ff946e" stroke-width="2" stroke-dasharray="18 530"/><g fill="#f14a2d"><circle cx="110" cy="8" r="2"/><circle cx="321" cy="8" r="2"/><circle cx="440" cy="21" r="2"/></g></svg></div>
+    </div>
+  </div>
+  <div class="cf-end"><div class="cf-signoff"><span>JAKKA SEKHAR BABU</span><small>© 2026 · All rights reserved.</small></div><span class="cf-finale">07 / END OF PORTFOLIO</span><a href="#home" class="cf-top">BACK TO TOP <b aria-hidden="true">↑</b></a></div>
+</div>
 </section>
 
 
@@ -2536,33 +362,7 @@
      FOOTER
 ========================================================= -->
 
-<footer>
 
-    <div class="container footer-container">
-
-
-        <div>
-
-            <strong>
-                JAKKA SEKHAR BABU
-            </strong>
-
-
-            <p>
-                Cybersecurity Analyst
-            </p>
-
-        </div>
-
-
-        <p>
-            © 2026 Jakka Sekhar Babu. All Rights Reserved.
-        </p>
-
-
-    </div>
-
-</footer>
 
 
 
@@ -2611,13 +411,20 @@ document.addEventListener("DOMContentLoaded", function () {
 
 <script src="{{ url_for('static', filename='js/particles.js') }}"></script>
 
-<script src="{{ url_for('static', filename='js/animations.js') }}"></script>
-
-<script src="{{ url_for('static', filename='js/main.js') }}"></script>
-
-<script src="{{ url_for('static', filename='js/ai-assistant.js') }}?v=20260926-voice-final"></script>
 
 
+<script src="{{ url_for('static', filename='js/main.js') }}?v=2"></script>
+
+<script src="{{ url_for('static', filename='js/cinematic-home.js') }}?v=6"></script>
+
+
+
+
+<script src="{{ url_for('static', filename='js/technical-arsenal.js') }}?v=3"></script>
+
+<script src="{{ url_for('static', filename='js/featured-film.js') }}?v=1"></script>
+<script src="{{ url_for('static', filename='js/workshop-film.js') }}?v=1"></script>
+<script src="{{ url_for('static', filename='js/chapter-scroll.js') }}?v=1"></script>
 </body>
 
 </html>

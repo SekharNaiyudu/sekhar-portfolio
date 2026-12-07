@@ -1,0 +1,66 @@
+/* Chapter 07 / closing scene. All rules are scoped to Contact. */
+@property --cf-sweep{syntax:'<percentage>';inherits:true;initial-value:112%}
+#contact.connection-film{position:relative;isolation:isolate;overflow:hidden;scroll-margin:0;background:radial-gradient(ellipse at 24% 56%,#2b130d 0%,#100b09 34%,#080808 70%);color:#fff4ed;font-family:Arial,Helvetica,sans-serif}
+#contact .cf-shell{width:min(100%,1700px);margin:auto;min-height:100svh;padding:clamp(20px,3.6vh,40px) 5.6%;display:flex;flex-direction:column;justify-content:space-between;gap:clamp(14px,3vh,34px)}
+#contact :is(.cf-kicker,.cf-directory-head,.cf-end){display:flex;justify-content:space-between;align-items:center;gap:12px;font:700 11px/1.5 Arial,sans-serif;letter-spacing:.12em;color:#b9aaa3}
+#contact .cf-kicker>span:first-child,#contact .cf-label,#contact .cf-number{color:#ff7656}
+#contact .cf-heading{display:flex;align-items:end;justify-content:space-between;gap:24px}
+#contact .cf-heading h2{position:relative;--cf-sweep:112%;font:800 clamp(65px,10vw,162px)/1.1 Arial,Helvetica,sans-serif!important;letter-spacing:.006em!important;word-spacing:.035em!important;text-transform:none!important;text-shadow:none!important;color:#fff4ed!important;margin:0!important;padding:0!important}
+#contact .cf-heading strong,#contact .cf-intro h3 strong{font:inherit;color:#f14a2d}
+#contact .cf-ink{display:block}
+#contact .cf-edge{display:block;position:absolute;inset:0;opacity:0;pointer-events:none;color:transparent!important;-webkit-text-stroke:1.5px #fff0ce}
+#contact .cf-edge strong{color:transparent!important;-webkit-text-stroke:1.5px #ffad7c}
+#contact .cf-heading>p{font:400 clamp(13px,1.22vw,18px)/1.5 Arial,sans-serif;color:#c9bdb5;text-align:right;margin:0 0 12px;flex:none}
+#contact .cf-body{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(26px,6vw,94px);align-items:center;border-block:1px solid #593328;padding:clamp(20px,4vh,48px) 0}
+#contact .cf-intro,#contact .cf-directory{min-width:0}
+#contact .cf-label{display:flex;align-items:center;gap:8px;font:700 10px/1.4 Arial,sans-serif;letter-spacing:.15em}
+#contact .cf-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#ff7656;box-shadow:0 0 12px #f14a2d}
+#contact .cf-intro h3{font:800 clamp(30px,4.2vw,66px)/1.15 Arial,Helvetica,sans-serif!important;letter-spacing:.005em!important;word-spacing:.035em!important;color:#fff4ed!important;text-transform:none!important;text-shadow:none!important;margin:clamp(10px,2vh,22px) 0!important}
+#contact .cf-intro h3>span{display:block}
+#contact .cf-description{font:400 clamp(14px,1.23vw,18px)/1.65 Arial,sans-serif;color:#cbbdb5;max-width:48ch;margin:0 0 clamp(15px,3vh,30px)}
+#contact .cf-email{display:flex;justify-content:space-between;align-items:center;gap:12px;width:min(100%,510px);text-decoration:none;color:#fff4ed;border-bottom:1px solid #9b4a35;padding:0 0 13px;transition:color .25s,border-color .25s}
+#contact .cf-email small,#contact .cf-channel small{display:block;font:700 10px/1.4 Arial,sans-serif;letter-spacing:.12em;color:#efa68e;margin-bottom:5px}
+#contact .cf-email b{font:700 clamp(16px,1.85vw,27px)/1.35 Arial,sans-serif;overflow-wrap:anywhere}
+#contact .cf-resume{display:inline-flex;align-items:center;gap:22px;border:1px solid #784031;padding:11px 16px;margin-top:18px;color:#fff4ed;text-decoration:none;font:700 13px/1.35 Arial,sans-serif;transition:background .25s,color .25s;border-radius:2px}
+#contact .cf-resume span{color:#ff7958;font-size:18px;line-height:1}
+#contact .cf-resume:hover{background:#f14a2d;color:#080808;border-color:#f14a2d}#contact .cf-resume:hover span{color:#080808}
+#contact .cf-directory-head{font-size:10px;padding-bottom:12px}
+#contact .cf-channel{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:14px;align-items:center;padding:clamp(12px,2.15vh,23px) 0;border-top:1px solid #593328;color:#fff4ed;text-decoration:none;transition:color .25s}
+#contact .cf-location{border-bottom:1px solid #593328}
+#contact .cf-number{font:700 11px/1.4 Arial,sans-serif;letter-spacing:.1em}
+#contact .cf-channel-copy b{font:700 clamp(15px,1.55vw,23px)/1.35 Arial,sans-serif;overflow-wrap:anywhere}
+#contact .cf-arrow{display:inline-block;color:#f14a2d;font:400 24px/1 Arial,sans-serif;transition:transform .3s,color .3s}
+#contact :is(a.cf-channel,.cf-email):hover{color:#ff9c7b}#contact :is(a.cf-channel,.cf-email):hover .cf-arrow{transform:translate(4px,-4px);color:#fff0ce}
+#contact .cf-signal{height:28px;margin-top:14px}#contact .cf-signal svg{display:block;width:100%;height:100%;overflow:visible}
+#contact .cf-signoff{display:flex;flex-direction:column;gap:3px}#contact .cf-signoff span{color:#f0e3da}#contact .cf-signoff small{font:400 11px/1.4 Arial,sans-serif;letter-spacing:.015em}
+#contact .cf-top{color:#f6eae3;text-decoration:none;white-space:nowrap}#contact .cf-top b{color:#f14a2d;font-size:16px;margin-left:9px;display:inline-block;transition:transform .25s}#contact .cf-top:hover b{transform:translateY(-4px)}
+#contact a:focus-visible{outline:2px solid #ffab87;outline-offset:4px}
+/* Global chapter gate hides content until the section enters the viewport. */
+#contact.chapter-visible .cf-heading h2{animation:cfSweep 2.25s linear both}
+#contact.chapter-visible .cf-ink{mask-image:linear-gradient(90deg,#000 calc(var(--cf-sweep) - 1.5%),transparent calc(var(--cf-sweep) + 1.5%))}
+#contact.chapter-visible .cf-edge{opacity:1;mask-image:linear-gradient(90deg,transparent calc(var(--cf-sweep) - 7%),#000 calc(var(--cf-sweep) - 1%),#000 calc(var(--cf-sweep) + 1%),transparent calc(var(--cf-sweep) + 5%));filter:drop-shadow(0 0 3px #ffc08c) drop-shadow(0 0 11px #ff4e29)}
+#contact.chapter-visible :is(.cf-kicker,.cf-heading>p,.cf-label,.cf-directory-head){animation:cfRise .65s .12s both}
+#contact.chapter-visible .cf-intro h3>span{animation:cfText .85s .3s both}#contact.chapter-visible .cf-intro h3>span:nth-child(2){animation-delay:.52s}
+#contact.chapter-visible .cf-description{animation:cfRise .7s .68s both}
+#contact.chapter-visible .cf-email{animation:cfRise .7s .85s both}
+#contact.chapter-visible .cf-resume{animation:cfRise .7s 1s both}
+#contact.chapter-visible .cf-channel{animation:cfRise .65s calc(.48s + var(--cf-i)*.15s) both}
+#contact.chapter-visible .cf-signal{animation:cfRise .65s 1.05s both}
+#contact.chapter-visible .cf-pulse{animation:cfPulse 3.1s 1.2s linear infinite}
+#contact.chapter-visible .cf-end{animation:cfRise .65s 1.15s both}
+@keyframes cfSweep{from{--cf-sweep:-8%}to{--cf-sweep:112%}}
+@keyframes cfRise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes cfText{from{opacity:0;clip-path:inset(100% 0 0);transform:translateY(14px)}to{opacity:1;clip-path:inset(0);transform:none}}
+@keyframes cfPulse{from{stroke-dashoffset:548}to{stroke-dashoffset:0}}
+@media(max-height:800px) and (min-width:761px){#contact .cf-shell{padding-block:22px;gap:15px}#contact .cf-heading h2{font-size:clamp(57px,9vw,135px)!important}#contact .cf-body{padding-block:18px}#contact .cf-channel{padding-block:12px}#contact .cf-intro h3{font-size:clamp(29px,3.8vw,58px)!important}#contact .cf-description{margin-bottom:16px}#contact .cf-resume{margin-top:13px}}
+@media(max-width:760px){#contact .cf-shell{padding:22px 5%;gap:14px}#contact .cf-kicker,#contact .cf-end{font-size:9px;letter-spacing:.075em}#contact .cf-kicker>span:last-child{display:none}#contact .cf-heading{display:block}#contact .cf-heading h2{font-size:clamp(44px,10.4vw,78px)!important}#contact .cf-heading>p{font-size:12px;margin:5px 0 0;text-align:left}#contact .cf-heading>p br{display:none}#contact .cf-body{grid-template-columns:1fr;gap:20px;padding:14px 0}#contact .cf-intro h3{font-size:clamp(27px,7.8vw,44px)!important;margin:9px 0!important}#contact .cf-description{font-size:13px;line-height:1.5;margin-bottom:12px}#contact .cf-email{padding-bottom:9px}#contact .cf-email b{font-size:17px}#contact .cf-resume{margin-top:11px;padding:8px 12px;font-size:12px}#contact .cf-directory-head{padding-bottom:7px;font-size:9px}#contact .cf-channel{gap:8px;grid-template-columns:23px minmax(0,1fr) auto;padding:8px 0}#contact .cf-channel small,#contact .cf-email small{font-size:9px;margin-bottom:2px}#contact .cf-channel-copy b{font-size:15px}#contact .cf-arrow{font-size:19px}#contact .cf-signal{height:17px;margin-top:7px}#contact .cf-finale{display:none}#contact .cf-signoff small{font-size:10px}}
+@media(max-width:760px) and (max-height:760px){#contact .cf-shell{padding-block:16px;gap:10px}#contact .cf-body{padding-block:11px;gap:14px}#contact .cf-channel{padding-block:6px}#contact .cf-description{font-size:12px;margin-bottom:9px}#contact .cf-heading h2{font-size:clamp(38px,10.4vw,67px)!important}#contact .cf-intro h3{font-size:clamp(26px,7.3vw,38px)!important}#contact .cf-signal{height:12px}}
+@media(prefers-reduced-motion:reduce){#contact *,#contact *::before,#contact *::after{animation:none!important;transition:none!important}#contact .cf-ink{mask-image:none!important}#contact .cf-edge{display:none!important}}
+
+/* Final V2: keep the closing headline on one line, including its shine overlay. */
+#contact .cf-heading h2{flex:0 0 auto;width:max-content;max-width:100%;white-space:nowrap;font-size:clamp(40px,8.3vw,136px)!important;line-height:1.1!important;}
+#contact .cf-heading :is(.cf-ink,.cf-edge){white-space:nowrap;}
+#contact .cf-heading :is(.cf-ink,.cf-edge) strong{display:inline!important;white-space:nowrap;}
+#contact .cf-heading>p{flex:0 0 auto;}
+@media(min-width:761px) and (max-width:1000px){#contact .cf-heading h2{font-size:7.5vw!important}#contact .cf-heading{gap:16px}}
+@media(max-width:760px){#contact .cf-heading h2{font-size:clamp(25px,10.6vw,78px)!important;}}

@@ -218,39 +218,3 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 
-/* =========================================
-   REPEAT SCROLL REVEAL
-========================================= */
-
-document.addEventListener("DOMContentLoaded", function () {
-
-    const sections = document.querySelectorAll(".section");
-
-    sections.forEach(function (section) {
-        section.classList.add("scroll-reveal");
-    });
-
-    const observer = new IntersectionObserver(
-        function (entries) {
-
-            entries.forEach(function (entry) {
-
-                if (entry.isIntersecting) {
-                    entry.target.classList.add("is-visible");
-                } else {
-                    entry.target.classList.remove("is-visible");
-                }
-
-            });
-
-        },
-        {
-            threshold: 0.15
-        }
-    );
-
-    sections.forEach(function (section) {
-        observer.observe(section);
-    });
-
-});

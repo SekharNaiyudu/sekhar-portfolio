@@ -1,0 +1,52 @@
+/* Chapter 02 only — one continuous editorial composition, no portrait or cards. */
+#about.identity-film{--if-accent:#f14a2d;position:relative;isolation:isolate;background:radial-gradient(ellipse at 50% 42%,#1d100d 0%,#100b0a 30%,#090909 70%);color:#f7f2ee;font-family:Arial,Helvetica,sans-serif;overflow:hidden;scroll-margin-top:0;box-sizing:border-box;}
+#about .if-composition{width:min(100%,1700px);margin:0 auto;min-height:100svh;padding:clamp(22px,4.2vh,44px) 5.6%;display:flex;flex-direction:column;justify-content:space-between;gap:clamp(15px,3vh,32px);box-sizing:border-box;}
+#about .if-chapter,#about .if-scene-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:11px;font-weight:700;letter-spacing:.14em;line-height:1.5;color:#b8aaa3;}
+#about .if-chapter span:first-child{color:#ff7455;}
+#about .if-chapter span:last-child{text-align:right;}
+#about .if-heading{text-align:center;}
+#about .if-heading h2{font-family:Arial,Helvetica,sans-serif!important;font-size:clamp(34px,4.7vw,82px)!important;line-height:1.14!important;letter-spacing:.015em!important;word-spacing:.055em!important;font-weight:800!important;text-transform:none!important;color:#fff6f0;margin:0!important;text-shadow:none!important;}
+#about .if-heading h2 strong{font:inherit;color:#f14a2d;}
+#about .if-heading p{font-size:clamp(13px,1.3vw,18px);letter-spacing:.045em;line-height:1.5;margin:12px 0 0;color:#c6b9b1;}
+#about .if-roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;border-top:1px solid #49302a;border-bottom:1px solid #49302a;padding:clamp(12px,2vh,24px) 0;}
+#about .if-role{min-width:0;position:relative;padding:0 clamp(16px,2.4vw,40px);display:flex;flex-direction:column;align-items:center;gap:clamp(10px,1.8vh,20px);background:none;border:0;border-radius:0;box-shadow:none;}
+#about .if-role+.if-role{border-left:1px solid #49302a;}
+#about .if-visual{width:100%;margin:0;display:flex;justify-content:center;align-items:center;}
+#about .if-art{display:block;width:100%;height:clamp(128px,29vh,285px);max-width:320px;overflow:visible;filter:drop-shadow(0 0 14px #ef4b2d20);}
+#about .if-role-copy{width:100%;min-width:0;text-align:left;}
+#about .if-kicker{font-size:10px;font-weight:700;letter-spacing:.12em;line-height:1.6;color:#e7a18c;margin:0 0 10px;}
+#about .if-kicker span{color:#f14a2d;margin-right:4px;}
+#about .if-title{font-family:Arial,Helvetica,sans-serif!important;font-weight:800!important;font-size:clamp(22px,2.18vw,40px)!important;line-height:1.23!important;letter-spacing:.025em!important;word-spacing:.08em!important;color:#fff5ee!important;margin:0 0 13px!important;text-shadow:none!important;overflow:hidden;padding-bottom:3px;}
+#about .if-title span{display:block;}
+#about .if-title b{color:#f14a2d;font-weight:inherit;}
+#about .if-description{font-size:clamp(13px,1.14vw,17px);line-height:1.65;letter-spacing:.012em;color:#c8bdb6;margin:0;}
+#about .if-keywords{font-size:10px;font-weight:700;line-height:1.6;letter-spacing:.06em;color:#dfc4b8;margin:17px 0 0;}
+#about .if-next{color:#f3e7df;text-decoration:none;white-space:nowrap;}#about .if-next b{display:inline-block;color:#f14a2d;margin-left:7px;}
+/* Safe base styles: no hidden final state. Stagger individual lines and illustrations. */
+#about.if-enter .if-heading h2{animation:ifHeading .9s cubic-bezier(.16,1,.3,1) both;}
+#about.if-enter .if-heading p{animation:ifRise .65s .18s both;}
+#about.if-enter .if-role .if-visual{animation:ifArt .95s calc(.12s + var(--if-order)*.16s) cubic-bezier(.16,1,.3,1) both;}
+#about.if-enter .if-role .if-title span{animation:ifText .8s calc(.36s + var(--if-order)*.16s) cubic-bezier(.16,1,.3,1) both;}
+#about.if-enter .if-role .if-kicker{animation:ifRise .65s calc(.28s + var(--if-order)*.16s) both;}
+#about.if-enter .if-role .if-description{animation:ifRise .75s calc(.5s + var(--if-order)*.16s) both;}
+#about.if-enter .if-role .if-keywords{animation:ifRise .65s calc(.66s + var(--if-order)*.16s) both;}
+#about.if-enter .if-radar-arm{transform-origin:300px 258px;animation:ifRotate 5s linear infinite;}
+#about.if-enter .if-layer-top{animation:ifFloatTop 3.3s ease-in-out infinite;}
+#about.if-enter .if-layer-bottom{animation:ifFloatBottom 3.3s ease-in-out infinite;}
+#about.if-enter .if-network-pulse{animation:ifFlow 1.7s linear infinite;}
+#about.if-enter .if-ai-core{transform-origin:300px 260px;animation:ifPulse 2.6s ease-in-out infinite;}
+#about.if-enter .if-next b{animation:ifHint 1.8s ease-in-out infinite;}
+@keyframes ifHeading{from{opacity:0;clip-path:inset(0 100% 0 0);transform:translateX(-12px)}to{opacity:1;clip-path:inset(0 0 0 0);transform:none}}
+@keyframes ifText{from{opacity:0;transform:translateY(110%)}to{opacity:1;transform:none}}
+@keyframes ifRise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes ifArt{from{opacity:0;transform:scale(.88) translateY(15px)}to{opacity:1;transform:none}}
+@keyframes ifRotate{to{transform:rotate(360deg)}}@keyframes ifFloatTop{50%{transform:translateY(-15px)}}@keyframes ifFloatBottom{50%{transform:translateY(12px)}}@keyframes ifFlow{to{stroke-dashoffset:-45}}@keyframes ifPulse{50%{transform:scale(1.055)}}@keyframes ifHint{50%{transform:translateY(4px)}}
+@media(max-width:840px){#about .if-composition{padding:22px 5%;gap:18px;}#about .if-chapter,#about .if-scene-footer{font-size:9px;letter-spacing:.085em;}#about .if-heading h2{font-size:clamp(30px,6.5vw,50px)!important;}#about .if-heading h2 span,#about .if-heading h2 strong{display:block;}#about .if-heading p{margin-top:8px;font-size:12px;}#about .if-roles{grid-template-columns:1fr;padding:0;}#about .if-role{padding:14px 0;display:grid;grid-template-columns:minmax(64px,23%) minmax(0,1fr);gap:14px;align-items:center;}#about .if-role+.if-role{border-left:0;border-top:1px solid #49302a;}#about .if-art{height:auto;max-height:112px;}#about .if-kicker{font-size:9px;margin-bottom:4px;}#about .if-title{font-size:clamp(18px,5vw,30px)!important;margin-bottom:5px!important;letter-spacing:.025em!important;}#about .if-description{font-size:12px;line-height:1.5;}#about .if-keywords{font-size:9px;margin-top:6px;line-height:1.45;}}
+@media(max-height:700px) and (min-width:841px){#about .if-composition{gap:12px;padding-top:20px;padding-bottom:20px;}#about .if-art{height:clamp(110px,24vh,180px);}#about .if-heading h2{font-size:clamp(32px,4.2vw,64px)!important;}#about .if-keywords{margin-top:10px;}#about .if-title{margin-bottom:8px!important;}}
+@media(prefers-reduced-motion:reduce){#about *,#about *::before,#about *::after{animation:none!important;transition:none!important;}}
+
+@media(prefers-reduced-motion:no-preference){
+/* Chapter frame labels join the existing entrance rather than appearing statically. */
+#about.if-enter .if-chapter{animation:ifRise .55s both;}
+#about.if-enter .if-scene-footer{animation:ifRise .65s 1.08s both;}
+}

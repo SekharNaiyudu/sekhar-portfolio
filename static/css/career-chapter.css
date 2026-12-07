@@ -1,0 +1,68 @@
+/* Chapter 04 only. No shared selectors or earlier-chapter changes. */
+@property --ce-sweep { syntax:'<percentage>'; inherits:true; initial-value:112%; }
+#experience.career-chapter{--ce-red:#f14a2d;--ce-white:#fff6ef;position:relative;isolation:isolate;background:radial-gradient(ellipse at 78% 59%,#25100b 0%,#100b09 35%,#090909 78%);color:var(--ce-white);overflow:hidden;font-family:Arial,Helvetica,sans-serif;scroll-margin:0;}
+#experience .ce-shell{width:min(100%,1700px);margin:auto;min-height:100svh;padding:clamp(22px,4.4vh,48px) 5.6%;display:flex;flex-direction:column;justify-content:space-between;gap:clamp(16px,2.7vh,30px);}
+#experience .ce-chapter,#experience .ce-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:11px;line-height:1.5;letter-spacing:.13em;font-weight:700;color:#b9aaa3;}
+#experience .ce-chapter span:first-child{color:#ff7656;}#experience .ce-chapter span:last-child{text-align:right;}
+#experience .ce-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;}
+#experience .ce-heading h2{position:relative;min-width:0;--ce-sweep:112%;font:800 clamp(42px,6.3vw,102px)/1.12 Arial,Helvetica,sans-serif!important;letter-spacing:.005em!important;word-spacing:.045em!important;color:var(--ce-white)!important;text-transform:none!important;text-shadow:none!important;margin:0!important;padding:0!important;}
+#experience .ce-heading strong{font:inherit;color:var(--ce-red);}
+#experience .ce-ink{display:block;}
+#experience .ce-edge{display:block;position:absolute;inset:0;color:transparent!important;-webkit-text-stroke:1.4px #ffad7c;pointer-events:none;opacity:0;}
+#experience .ce-edge strong{color:transparent!important;-webkit-text-stroke:1.4px #fff0ce;}
+#experience .ce-heading p{font-size:clamp(13px,1.2vw,17px);line-height:1.55;color:#cbbdb5;text-align:right;margin:0 0 5px;flex:none;}
+#experience .ce-company{display:flex;align-items:end;justify-content:space-between;border-top:1px solid #573126;padding-top:clamp(14px,2.4vh,28px);gap:12px;}
+#experience .ce-company-label,#experience .ce-location{font:700 10px/1.5 Arial,sans-serif;letter-spacing:.15em;color:#d9a28d;}
+#experience .ce-company h3{font:700 clamp(25px,3vw,44px)/1.18 Arial,sans-serif!important;letter-spacing:.01em!important;color:#fff4ed!important;text-transform:none!important;text-shadow:none!important;margin:7px 0 0!important;}
+#experience .ce-company h3 span{color:#a99a92;font-weight:400;}
+#experience .ce-timeline{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,82px);align-items:start;}
+#experience .ce-rail{position:absolute;left:0;right:0;top:7px;height:1px;background:#543128;pointer-events:none;}
+#experience .ce-rail span{display:block;width:100%;height:100%;background:linear-gradient(90deg,#703326,#f14a2d 55%,#ff8358);box-shadow:0 0 10px #f14a2d66;transform-origin:left;}
+#experience .ce-role{min-width:0;position:relative;}
+#experience .ce-date{display:flex;position:relative;align-items:center;flex-wrap:wrap;gap:8px 14px;padding-top:27px;}
+#experience .ce-node{position:absolute;top:2px;left:0;width:11px;height:11px;background:#ff714a;border-radius:50%;box-shadow:0 0 0 4px #351810,0 0 16px #ff5c2b80;}
+#experience .ce-role:first-of-type .ce-node{background:#a27b6c;box-shadow:0 0 0 4px #261711;}
+#experience .ce-date time{font-weight:700;color:#f4dbce;font-size:clamp(13px,1.15vw,17px);letter-spacing:.02em;}
+#experience .ce-status{font-size:10px;font-weight:700;letter-spacing:.13em;color:#c19b8e;}
+#experience .ce-role:last-child .ce-status{color:#ff805b;}
+#experience .ce-role-inner{position:relative;isolation:isolate;padding:clamp(18px,3vh,30px) 0 0;}
+#experience .ce-role-top{display:flex;align-items:center;font:700 10px/1.5 Arial,sans-serif;letter-spacing:.15em;color:#c19b8e;margin-bottom:8px;}
+#experience .ce-role-num{position:absolute;z-index:-1;right:5px;top:-5px;font:800 clamp(85px,13vw,200px)/1 Arial,sans-serif;color:#f14a2d0b;letter-spacing:.02em;pointer-events:none;}
+#experience .ce-role h3{font:800 clamp(27px,3.5vw,58px)/1.16 Arial,Helvetica,sans-serif!important;letter-spacing:.015em!important;word-spacing:.04em!important;color:#f8eae2!important;text-shadow:none!important;text-transform:none!important;margin:0 0 clamp(13px,2vh,24px)!important;}
+#experience .ce-role h3 span,#experience .ce-role h3 strong{display:block;font:inherit;}
+#experience .ce-role h3 strong{color:#e9dbd4;}#experience .ce-role:last-child h3 strong{color:#ff6343;}#experience .ce-role h3 b{color:#f14a2d;font:inherit;}
+#experience .ce-duties{list-style:none!important;margin:0!important;padding:0!important;display:grid;gap:0;}
+#experience .ce-duties li{display:grid;grid-template-columns:5px minmax(0,1fr);gap:10px;align-items:baseline;position:relative;min-height:0;padding:clamp(6px,1vh,11px) 0!important;border-bottom:1px solid #3d2821;color:#d6c9c1;font-size:clamp(13px,1.15vw,17px);line-height:1.42;letter-spacing:.008em;}
+#experience .ce-duties li::before{content:'';display:block;width:5px;height:5px;background:#ef5939;transform:translateY(-2px) rotate(45deg);}
+#experience .ce-footer{border-top:1px solid #573126;padding-top:clamp(14px,2.3vh,26px);}
+#experience .ce-footer a{color:#f2e7df;text-decoration:none;white-space:nowrap;}#experience .ce-footer b{display:inline-block;color:#f14a2d;margin-left:7px;}
+#experience .ce-footer a:focus-visible{outline:2px solid #ff9a74;outline-offset:4px;}
+#experience.ce-enter .ce-heading h2{animation:ceSweep 2.1s linear both;}
+#experience.ce-enter .ce-ink{mask-image:linear-gradient(90deg,#000 calc(var(--ce-sweep) - 1.5%),transparent calc(var(--ce-sweep) + 1.5%));}
+#experience.ce-enter .ce-edge{opacity:1;mask-image:linear-gradient(90deg,transparent calc(var(--ce-sweep) - 7%),#000 calc(var(--ce-sweep) - 1%),#000 calc(var(--ce-sweep) + 1%),transparent calc(var(--ce-sweep) + 5%));filter:drop-shadow(0 0 3px #ffbc85) drop-shadow(0 0 10px #ff4e29);}
+#experience.ce-enter .ce-heading p,#experience.ce-enter .ce-company{animation:ceRise .65s .22s both;}
+#experience.ce-enter .ce-rail span{animation:ceLine 1.2s .25s cubic-bezier(.2,.7,.2,1) both;}
+#experience.ce-enter .ce-date{animation:ceRise .6s calc(.42s + var(--ce-role)*.22s) both;}
+#experience.ce-enter .ce-role-top{animation:ceRise .6s calc(.58s + var(--ce-role)*.22s) both;}
+#experience.ce-enter .ce-role h3 span{animation:ceText .75s calc(.66s + var(--ce-role)*.22s) both;}
+#experience.ce-enter .ce-role h3 strong{animation:ceText .75s calc(.80s + var(--ce-role)*.22s) both;}
+#experience.ce-enter .ce-duties li{animation:ceRise .55s calc(.90s + var(--ce-role)*.22s + var(--ce-i)*.095s) both;}
+#experience.ce-enter .ce-role:last-child .ce-node{animation:cePulse 2s 1.2s infinite;}
+#experience.ce-enter .ce-footer b{animation:ceHint 1.8s ease-in-out infinite;}
+@keyframes ceSweep{from{--ce-sweep:-8%}to{--ce-sweep:112%}}
+@keyframes ceLine{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes ceRise{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:none}}
+@keyframes ceText{from{opacity:0;clip-path:inset(100% 0 0);transform:translateY(10px)}to{opacity:1;clip-path:inset(0);transform:none}}
+@keyframes cePulse{50%{box-shadow:0 0 0 7px #f14a2d12,0 0 20px #ff5c2ba0}}
+@keyframes ceHint{50%{transform:translateY(4px)}}
+@media(max-height:740px) and (min-width:721px){#experience .ce-shell{padding-top:20px;padding-bottom:20px;gap:13px;}#experience .ce-heading h2{font-size:clamp(38px,5.6vw,82px)!important;}#experience .ce-role h3{font-size:clamp(26px,3.1vw,48px)!important;}#experience .ce-role-inner{padding-top:13px;}#experience .ce-duties li{padding:6px 0!important;}}
+@media(max-width:720px){#experience .ce-shell{padding:20px 5%;gap:13px;}#experience .ce-chapter,#experience .ce-footer{font-size:9px;letter-spacing:.075em;}#experience .ce-heading{display:block;}#experience .ce-heading h2{font-size:clamp(32px,9.2vw,57px)!important;}#experience .ce-heading p{font-size:12px;line-height:1.4;text-align:left;margin:5px 0 0;}#experience .ce-heading p br{display:none;}#experience .ce-company{padding-top:9px;}#experience .ce-company-label,#experience .ce-location{font-size:9px;letter-spacing:.07em;}#experience .ce-company h3{font-size:23px!important;margin-top:4px!important;}#experience .ce-timeline{display:grid;grid-template-columns:1fr;gap:15px;padding-left:18px;}#experience .ce-rail{top:4px;bottom:0;left:4px;right:auto;width:1px;height:auto;}#experience .ce-rail span{transform-origin:top;background:linear-gradient(#8c3d2a,#f14a2d); }#experience.ce-enter .ce-rail span{animation-name:ceLineMobile;}#experience .ce-date{padding-top:0;gap:6px 10px;}#experience .ce-node{left:-19px;top:4px;width:9px;height:9px;}#experience .ce-date time{font-size:12px;}#experience .ce-status{font-size:8px;}#experience .ce-role-inner{padding-top:7px;}#experience .ce-role-top{display:none;}#experience .ce-role-num{display:none;}#experience .ce-role h3{font-size:clamp(21px,5.8vw,32px)!important;line-height:1.22!important;margin-bottom:5px!important;}#experience .ce-role h3 span,#experience .ce-role h3 strong{display:inline;}#experience .ce-role h3 strong::before{content:' ';}#experience .ce-duties li{font-size:11.8px;line-height:1.3;gap:7px;padding:4px 0!important;}#experience .ce-footer{padding-top:10px;}}
+@keyframes ceLineMobile{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@media(prefers-reduced-motion:reduce){#experience *,#experience *::before,#experience *::after{animation:none!important;transition:none!important;}#experience .ce-ink{mask-image:none!important;}#experience .ce-edge{display:none!important;}}
+@media(max-height:850px) and (min-width:721px){#experience .ce-shell{padding-top:24px;padding-bottom:24px;gap:16px;}#experience .ce-heading h2{font-size:clamp(38px,5.6vw,86px)!important;}#experience .ce-role h3{font-size:clamp(27px,3.15vw,48px)!important;}#experience .ce-company{padding-top:14px;}#experience .ce-role-inner{padding-top:15px;}#experience .ce-duties li{padding:6px 0!important;}}
+@media(max-height:760px) and (max-width:720px){#experience .ce-shell{padding-top:15px;padding-bottom:15px;gap:9px;}#experience .ce-timeline{gap:10px;}#experience .ce-duties li{padding:3px 0!important;}}
+
+@media(prefers-reduced-motion:no-preference){
+#experience.ce-enter .ce-chapter{animation:ceRise .55s both;}
+#experience.ce-enter .ce-footer{animation:ceRise .65s 1.15s both;}
+}

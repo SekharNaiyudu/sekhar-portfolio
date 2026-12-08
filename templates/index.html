@@ -16,6 +16,23 @@
 
     <meta name="author" content="Jakka Sekhar Babu">
 
+    <!-- First-paint intro gate: no completed hero flash while scripts load. -->
+    <style>
+      html { background: #080808; }
+      @media (prefers-reduced-motion: no-preference) {
+        html.intro-pending #cinStage > :not(.cin-grain) { visibility: hidden !important; }
+      }
+    </style>
+    <script>
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('intro-pending');
+        window.introGateTimeout = window.setTimeout(function () {
+          document.documentElement.classList.remove('intro-pending');
+        }, 8000);
+      }
+    </script>
+    <link rel="preload" as="image" href="{{ url_for('static', filename='images/hero-portrait.webp') }}" fetchpriority="high">
+
     <!-- Google Font -->
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -170,6 +187,11 @@
         <button class="cin-replay" type="button" id="cinReplay" aria-label="Skip introduction animation">SKIP INTRO ↗</button>
     </div>
 </section>
+<!-- Start the intro as soon as the hero is parsed. -->
+<script>
+{% include 'cinematic-home.js' %}
+</script>
+
 
 
 
@@ -415,7 +437,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 <script src="{{ url_for('static', filename='js/main.js') }}?v=2"></script>
 
-<script src="{{ url_for('static', filename='js/cinematic-home.js') }}?v=6"></script>
+
 
 
 
